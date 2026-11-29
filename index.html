@@ -82,14 +82,12 @@
   #roses{position:fixed;inset:0;z-index:30;pointer-events:none;overflow:hidden;background:#f4f2f1;transition:background-color 1.1s ease .5s}
   #roses.clear{background-color:rgba(244,242,241,0)}
   .rose{position:absolute;transition:opacity .6s ease .7s}
-  .rose svg{width:100%;height:100%;display:block;overflow:visible;filter:drop-shadow(0 3px 4px rgba(0,0,0,.25))}
-  /* bloom: petals open from the centre outward */
-  .rose g{transform:scale(0) rotate(-70deg);transition:transform .9s cubic-bezier(.2,1.35,.4,1)}
-  .rose.in g{transform:none}
-  .rose.in g.i{transition-delay:.12s} .rose.in g.m{transition-delay:.26s} .rose.in g.o{transition-delay:.4s}
-  /* close back up: outer petals fold in first */
-  .rose.in.out g{transform:scale(0) rotate(70deg);transition:transform .8s cubic-bezier(.6,0,.8,.4)}
-  .rose.in.out g.o{transition-delay:0s} .rose.in.out g.m{transition-delay:.12s} .rose.in.out g.i{transition-delay:.24s} .rose.in.out g.c{transition-delay:.36s}
+  .rose img{position:absolute;inset:0;width:100%;height:100%;display:block;will-change:transform;
+    transform:scale(0) rotate(-70deg);transition:transform .9s cubic-bezier(.2,1.35,.4,1)}
+  .rose.in img{transform:none}
+  .rose.in img.i{transition-delay:.12s} .rose.in img.m{transition-delay:.26s} .rose.in img.o{transition-delay:.4s}
+  .rose.in.out img{transform:scale(0) rotate(70deg);transition:transform .8s cubic-bezier(.6,0,.8,.4)}
+  .rose.in.out img.o{transition-delay:0s} .rose.in.out img.m{transition-delay:.12s} .rose.in.out img.i{transition-delay:.24s} .rose.in.out img.c{transition-delay:.36s}
   .rose.out{opacity:0}
   body.noscroll{overflow:hidden}
 
@@ -341,12 +339,13 @@
     u.classList.remove('hidden');
     $('#lock').classList.add('out');
     setTimeout(() => u.classList.add('open'), 450);
+    setTimeout(buildRoses, 80);          // build the rose field behind the padlock, so the bloom starts smooth
     setTimeout(() => {
       $('#main').classList.remove('hidden');
       document.body.classList.remove('locked');
       buildPage();
       window.scrollTo(0, 0);
-      buildRoses();
+      bloomRoses();
       u.classList.add('burst', 'out');
     }, 1700);
     setTimeout(() => { u.remove(); $('#lock').remove(); }, 2600);
@@ -357,20 +356,31 @@
     const n = parseInt(hex.slice(1), 16), f = v => Math.max(0, Math.min(255, Math.round(v + amt)));
     return `rgb(${f(n >> 16)},${f(n >> 8 & 255)},${f(n & 255)})`;
   };
-  function roseSVG(c) {
+  // Each rose colour is drawn once as 4 ring images (outer, middle, inner, centre). The phone then only
+  // moves/scales ready-made pictures (GPU work) instead of redrawing ~30 SVG petals per rose every frame.
+  const RINGS = ['o', 'm', 'i', 'c'];
+  const ringImgs = {};
+  function roseLayers(c) {
+    if (ringImgs[c]) return ringImgs[c];
     const ring = (n, dist, r, fill, rot) => Array.from({length: n}, (_, i) => {
       const a = (i / n) * Math.PI * 2 + rot, x = (Math.cos(a) * dist).toFixed(1), y = (Math.sin(a) * dist).toFixed(1);
       return `<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${(r * .82).toFixed(1)}" transform="rotate(${(a * 180 / Math.PI).toFixed(0)} ${x} ${y})" fill="${fill}" stroke="rgba(0,0,0,.13)" stroke-width="1"/>`;
     }).join('');
-    const rot = Math.random() * 6;
-    return `<svg viewBox="-50 -50 100 100">
-      <g class="o">${ring(9, 27, 21, shade(c, -18), rot)}</g>
-      <g class="m">${ring(8, 18, 17, c, rot + .4)}</g>
-      <g class="i">${ring(6, 10, 13, shade(c, 18), rot + .9)}</g>
-      <g class="c">${ring(5, 4.5, 9, shade(c, -8), rot + 1.3)}
-      <circle r="7" fill="${shade(c, -35)}"/>
-      <path d="M-4 0a4 4 0 1 1 4 4a2.5 2.5 0 1 1 -2.5-2.5" fill="none" stroke="${shade(c, 30)}" stroke-width="1.4"/></g>
-    </svg>`;
+    const body = {
+      o: `<filter id="s" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="0" stdDeviation="2.5" flood-opacity=".28"/></filter><g filter="url(#s)">${ring(9, 27, 21, shade(c, -18), 0)}</g>`,
+      m: ring(8, 18, 17, c, .4),
+      i: ring(6, 10, 13, shade(c, 18), .9),
+      c: ring(5, 4.5, 9, shade(c, -8), 1.3) + `<circle r="7" fill="${shade(c, -35)}"/><path d="M-4 0a4 4 0 1 1 4 4a2.5 2.5 0 1 1 -2.5-2.5" fill="none" stroke="${shade(c, 30)}" stroke-width="1.4"/>`
+    };
+    return ringImgs[c] = RINGS.map(k => 'data:image/svg+xml;charset=utf-8,' +
+      encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="-54 -54 108 108" width="216" height="216">${body[k]}</svg>`));
+  }
+  // warm the image cache while she is still typing the code
+  const roseWarm = ROSE_COLORS.flatMap(c => roseLayers(c).map(src => { const im = new Image(); im.src = src; return im.decode ? im.decode().catch(() => {}) : null; }));
+  function roseEl(c) {
+    const frag = document.createDocumentFragment();
+    roseLayers(c).forEach((src, k) => { const im = new Image(); im.className = RINGS[k]; im.alt = ''; im.src = src; frag.appendChild(im); });
+    return frag;
   }
 
   let roses = [];
@@ -382,18 +392,21 @@
     let row = 0;
     for (let y = -size * .4; y < H + size * .2; y += step, row++) {
       for (let x = -size * .4 + (row % 2 ? step / 2 : 0); x < W + size * .2; x += step) {
-        const s = size * (.85 + Math.random() * .35);
+        const s = size * 1.08 * (.85 + Math.random() * .35);
         const el = document.createElement('div');
         el.className = 'rose';
         const px = x + (Math.random() - .5) * step * .4, py = y + (Math.random() - .5) * step * .4;
-        el.style.cssText = `left:${px}px;top:${py}px;width:${s}px;height:${s}px;z-index:${Math.floor(Math.random() * 100)}`;
-        el.innerHTML = roseSVG(ROSE_COLORS[Math.floor(Math.random() * ROSE_COLORS.length)]);
+        el.style.cssText = `left:${px}px;top:${py}px;width:${s}px;height:${s}px;z-index:${Math.floor(Math.random() * 100)};rotate:${Math.floor(Math.random() * 360)}deg`;
+        el.appendChild(roseEl(ROSE_COLORS[Math.floor(Math.random() * ROSE_COLORS.length)]));
         box.appendChild(el);
         const d = Math.hypot(px + s / 2 - cx, py + s / 2 - cy) / maxD;
         roses.push({el, t: d * .75 + Math.random() * .25});   // centre clears first, edges last
-        setTimeout(() => el.classList.add('in'), 40 + Math.random() * 700);
       }
     }
+  }
+  function bloomRoses() {
+    const box = $('#roses');
+    roses.forEach(r => setTimeout(() => r.el.classList.add('in'), 40 + Math.random() * 700));
     document.body.classList.add('noscroll');
     // bloom on a blank page, hold, then fold back up while the page fades into the photo wall
     setTimeout(() => {
