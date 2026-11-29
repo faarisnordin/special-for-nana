@@ -30,7 +30,14 @@
   #lock > :not(.blob):not(.petal){position:relative;z-index:1}
   #lock .heart{width:44px;height:44px;color:#e2526a;filter:drop-shadow(0 4px 10px rgba(226,82,106,.35));animation:beat 1.6s ease-in-out infinite}
   @keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.15)}30%{transform:scale(1)}45%{transform:scale(1.1)}}
-  .lock-title{font:400 clamp(26px,8vw,36px)/1.15 'Great Vibes',cursive;color:#b8455a;margin-top:-6px;text-align:center;max-width:340px}
+  .lock-title{font:400 clamp(26px,8vw,36px)/1.15 'Great Vibes',cursive;color:#b8455a;margin-top:-6px;text-align:center;max-width:calc(100vw - 32px);
+    padding:12px 20px 14px;border-radius:24px;border:2px dashed #eea0b0;outline:5px solid rgba(255,255,255,.55);outline-offset:3px;
+    background:rgba(255,255,255,.4);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 8px 22px rgba(226,82,106,.15)}
+  .lock-title::before,.lock-title::after{content:'';position:absolute;width:20px;height:20px;background:#ef7f95;
+    -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 21s-7.5-4.6-9.6-9.3C.9 8.3 3 4.5 6.6 4.5c2.1 0 3.6 1.2 4.4 2.5.8-1.3 2.3-2.5 4.4-2.5 3.6 0 5.7 3.8 4.2 7.2C19.5 16.4 12 21 12 21z'/%3E%3C/svg%3E") center/contain no-repeat;
+            mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 21s-7.5-4.6-9.6-9.3C.9 8.3 3 4.5 6.6 4.5c2.1 0 3.6 1.2 4.4 2.5.8-1.3 2.3-2.5 4.4-2.5 3.6 0 5.7 3.8 4.2 7.2C19.5 16.4 12 21 12 21z'/%3E%3C/svg%3E") center/contain no-repeat}
+  .lock-title::before{top:-13px;left:-11px;transform:rotate(-20deg)}
+  .lock-title::after{bottom:-13px;right:-11px;transform:rotate(20deg);width:16px;height:16px;background:#f4a7b4}
   .lock-title b{font:600 .62em/1 Cinzel,Georgia,serif;letter-spacing:.08em;color:#c0405a;margin-right:-.08em}
   .dots{display:flex;gap:14px}
   .dot{width:13px;height:13px;border-radius:50%;border:1.5px solid #e6a3ae;background:rgba(255,255,255,.5);transition:background .15s,border-color .15s,transform .15s}
@@ -143,7 +150,7 @@
 <section id="lock" aria-label="Enter passcode">
   <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
   <svg class="heart" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.3 3 4.5 6.6 4.5c2.1 0 3.6 1.2 4.4 2.5.8-1.3 2.3-2.5 4.4-2.5 3.6 0 5.7 3.8 4.2 7.2C19.5 16.4 12 21 12 21z"/></svg>
-  <div class="lock-title">for <b>YOU</b>, my <b>ONE</b> and <b>ONLY LOVE</b></div>
+  <div class="lock-title">for <b>YOU</b>, my<br><span style="white-space:nowrap"><b>ONE</b> and <b>ONLY LOVE</b></span></div>
   <div class="dots" id="dots"></div>
   <div class="lock-hint" id="hint"></div>
   <div class="pad" id="pad">
