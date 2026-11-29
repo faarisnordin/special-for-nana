@@ -156,23 +156,27 @@
   .song:nth-child(even){margin-top:46px}
   .song iframe{display:block;width:100%;height:152px;border:0;border-radius:12px}
 
+  /* background music button (all pages) + hidden YouTube player */
+  .music-btn{position:fixed;top:14px;right:14px;z-index:60;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.7);
+    background:rgba(226,82,106,.85);color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25);-webkit-tap-highlight-color:transparent}
+  .music-btn svg{width:20px;height:20px}
+  .music-btn.playing svg{animation:spin 4s linear infinite}
+  .music-btn:not(.playing)::after{content:'';position:absolute;width:26px;height:2px;background:#fff;transform:rotate(-45deg);border-radius:2px}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .yt-music{position:fixed;left:0;bottom:0;width:200px;height:200px;opacity:0;pointer-events:none;z-index:-1;overflow:hidden}
+
   /* ---------- 6. Ending ---------- */
   #ending{position:relative;min-height:100vh;min-height:100svh;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:28px;padding:70px 16px 54px}
   #ending > :not(.fh){position:relative;z-index:1}
-  /* the journey: our picture travels along a dashed path to the masjid */
-  .journey{width:min(520px,100%);height:170px;margin:auto 0}
-  .journey .path{position:absolute;left:14px;right:56px;bottom:20px;border-top:3px dashed rgba(255,255,255,.75)}
-  .journey .trail{position:absolute;left:14px;bottom:20px;height:3px;width:0;border-radius:3px;background:#ffb3c0;box-shadow:0 0 10px #ff6b81;transition:width 5s ease-in-out}
-  .journey .start{position:absolute;left:4px;bottom:12px;width:20px;height:20px;border-radius:50%;background:#ff6b81;box-shadow:0 0 0 5px rgba(255,107,129,.3)}
-  .journey .start-lbl,.journey .end-lbl{position:absolute;bottom:-14px;font:400 10px/1 Cinzel,serif;letter-spacing:.25em;color:rgba(255,255,255,.75)}
-  .journey .start-lbl{left:0} .journey .end-lbl{right:2px}
-  .journey .masjid{position:absolute;right:0;bottom:6px;width:96px;height:96px;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35));transform-origin:50% 100%}
+  /* the journey: our picture travels along a winding dashed path to the masjid */
+  .journey{width:min(400px,100%);margin:auto 0}
+  .route{display:block;width:100%;height:auto;overflow:visible}
+  .route .lbl{font:400 10px Cinzel,serif;letter-spacing:.25em;fill:rgba(255,255,255,.8)}
+  .route .masjid{transform-box:fill-box;transform-origin:50% 100%;filter:drop-shadow(0 6px 8px rgba(0,0,0,.35))}
   .journey.arrived .masjid{animation:arrive 1.6s ease-in-out infinite}
-  @keyframes arrive{0%,100%{transform:scale(1)}50%{transform:scale(1.07);filter:drop-shadow(0 0 16px rgba(255,220,140,.9))}}
-  .traveler{position:absolute;left:0;bottom:22px;width:150px;transition:left 5s ease-in-out}
-  .journey.go .traveler{left:calc(100% - 150px - 66px)}
-  .journey.go .trail{width:calc(100% - 150px - 66px + 60px)}
-  .traveler img{display:block;width:100%;height:auto;animation:hop .55s ease-in-out infinite alternate;animation-play-state:paused;
+  @keyframes arrive{0%,100%{transform:scale(1)}50%{transform:scale(1.08);filter:drop-shadow(0 0 14px rgba(255,220,140,.95))}}
+  .traveler{position:absolute;left:0;top:0;width:110px;will-change:transform;z-index:2}
+  .traveler img{display:block;width:100%;height:auto;animation:hop .5s ease-in-out infinite alternate;animation-play-state:paused;
     filter:drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff) drop-shadow(0 8px 10px rgba(0,0,0,.35))}
   .journey.go:not(.arrived) .traveler img{animation-play-state:running}
   @keyframes hop{from{transform:translateY(0) rotate(-2deg)}to{transform:translateY(-6px) rotate(2deg)}}
@@ -248,6 +252,12 @@
 <!-- 2b. Roses -->
 <div id="roses" class="hidden"></div>
 
+<!-- background music (YouTube, hidden player) + toggle -->
+<button class="music-btn" id="musicBtn" aria-label="Play / pause music">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 18.5a3 3 0 1 1-2-2.83V5.5l12-2.5v12a3 3 0 1 1-2-2.83V6.47L9 8.1z"/></svg>
+</button>
+<div class="yt-music"><div id="ytPlayer"></div></div>
+
 <main id="main" class="hidden">
   <!-- 3. Photos (sticky while roses clear) -->
   <section id="photos">
@@ -285,22 +295,26 @@
   <section id="ending">
     <div class="big-script write" id="t2">I love you, to the moon and back</div>
     <div class="journey" id="journey">
-      <div class="path"></div><div class="trail"></div>
-      <div class="start"></div><div class="start-lbl">START</div>
-      <svg class="masjid" viewBox="0 0 100 100" aria-label="masjid">
-        <rect x="5" y="34" width="11" height="62" rx="2" fill="#f7ecd6"/><rect x="84" y="34" width="11" height="62" rx="2" fill="#f7ecd6"/>
-        <path d="M4 35 10.5 18 17 35z" fill="#2f9b74"/><path d="M83 35 89.5 18 96 35z" fill="#2f9b74"/>
-        <rect x="7" y="44" width="7" height="3" fill="#2f9b74"/><rect x="86" y="44" width="7" height="3" fill="#2f9b74"/>
-        <rect x="18" y="56" width="64" height="40" rx="2" fill="#fff6e6"/>
-        <path d="M24 57C24 34 36 26 50 22 64 26 76 34 76 57z" fill="#36b083"/>
-        <path d="M32 50C34 38 42 31 50 28" stroke="#7fdcb6" stroke-width="3" fill="none" stroke-linecap="round" opacity=".7"/>
-        <rect x="49" y="10" width="2" height="13" fill="#e9b949"/>
-        <path d="M54 8a5 5 0 1 1-5-6 4 4 0 1 0 5 6z" fill="#f2c94c"/>
-        <path d="M43 96V80a7 7 0 0 1 14 0v16z" fill="#2f7d5b"/>
-        <path d="M25 74v-6a4 4 0 0 1 8 0v6zM67 74v-6a4 4 0 0 1 8 0v6z" fill="#2f9b74"/>
-        <rect x="18" y="56" width="64" height="4" fill="#e9b949"/>
+      <svg class="route" id="routeSvg" viewBox="0 0 300 380" aria-hidden="true">
+        <path id="route" d="M50 68C120 54 210 60 224 92C238 124 160 136 122 148C72 164 64 208 114 220C170 234 272 216 278 254C284 292 200 286 150 292C106 298 82 310 68 336" fill="none" stroke="rgba(255,255,255,.8)" stroke-width="3" stroke-dasharray="9 8" stroke-linecap="round"/>
+        <path id="trail" d="M50 68C120 54 210 60 224 92C238 124 160 136 122 148C72 164 64 208 114 220C170 234 272 216 278 254C284 292 200 286 150 292C106 298 82 310 68 336" fill="none" stroke="#ffb3c0" stroke-width="4" stroke-linecap="round" style="filter:drop-shadow(0 0 4px #ff6b81)"/>
+        <circle cx="50" cy="68" r="9" fill="#ff6b81" stroke="rgba(255,107,129,.35)" stroke-width="8"/>
+        <text x="50" y="98" text-anchor="middle" class="lbl">START</text>
+        <svg x="26" y="274" width="84" height="84" viewBox="0 0 100 100" overflow="visible"><g class="masjid">
+          <rect x="5" y="34" width="11" height="62" rx="2" fill="#f7ecd6"/><rect x="84" y="34" width="11" height="62" rx="2" fill="#f7ecd6"/>
+          <path d="M4 35 10.5 18 17 35z" fill="#2f9b74"/><path d="M83 35 89.5 18 96 35z" fill="#2f9b74"/>
+          <rect x="7" y="44" width="7" height="3" fill="#2f9b74"/><rect x="86" y="44" width="7" height="3" fill="#2f9b74"/>
+          <rect x="18" y="56" width="64" height="40" rx="2" fill="#fff6e6"/>
+          <path d="M24 57C24 34 36 26 50 22 64 26 76 34 76 57z" fill="#36b083"/>
+          <path d="M32 50C34 38 42 31 50 28" stroke="#7fdcb6" stroke-width="3" fill="none" stroke-linecap="round" opacity=".7"/>
+          <rect x="49" y="10" width="2" height="13" fill="#e9b949"/>
+          <path d="M54 8a5 5 0 1 1-5-6 4 4 0 1 0 5 6z" fill="#f2c94c"/>
+          <path d="M43 96V80a7 7 0 0 1 14 0v16z" fill="#2f7d5b"/>
+          <path d="M25 74v-6a4 4 0 0 1 8 0v6zM67 74v-6a4 4 0 0 1 8 0v6z" fill="#2f9b74"/>
+          <rect x="18" y="56" width="64" height="4" fill="#e9b949"/>
+        </g></svg>
+        <text x="68" y="374" text-anchor="middle" class="lbl">MASJID</text>
       </svg>
-      <div class="end-lbl">MASJID</div>
       <div class="traveler" id="traveler"></div>
     </div>
     <div class="continue" id="continue">
@@ -342,6 +356,78 @@
   ];
 
   const $ = s => document.querySelector(s);
+
+  /* ===== Background music: "You Belong With Me" guitar cover (YouTube), from the PIN page to the end ===== */
+  const MUSIC_ID = 'Mpw0MS2Qe8w';
+  const music = (() => {
+    const btn = $('#musicBtn');
+    let player = null, ready = false, want = false, playing = false, userOff = false, songOn = false;
+    window.onYouTubeIframeAPIReady = () => {
+      player = new YT.Player('ytPlayer', {width: 200, height: 200, videoId: MUSIC_ID,
+        playerVars: {autoplay: 0, controls: 0, disablekb: 1, fs: 0, loop: 1, playlist: MUSIC_ID, playsinline: 1, rel: 0},
+        events: {
+          onReady: () => { ready = true; player.setVolume(65); if (want) { player.unMute(); player.playVideo(); } },
+          onStateChange: e => { playing = e.data === YT.PlayerState.PLAYING || e.data === YT.PlayerState.BUFFERING; btn.classList.toggle('playing', playing); },
+          onError: () => btn.classList.add('hidden')
+        }});
+    };
+    const s = document.createElement('script'); s.src = 'https://www.youtube.com/iframe_api'; document.head.appendChild(s);
+    const play = () => { want = true; if (ready) { player.unMute(); player.playVideo(); } };
+    const pause = () => { want = false; if (ready) player.pauseVideo(); };
+    // start with her very first tap on the PIN page (browsers only allow sound after a tap)
+    const kick = e => {
+      if (e.target.closest && e.target.closest('#musicBtn')) return;      // the button handles itself
+      document.removeEventListener('pointerdown', kick, true); document.removeEventListener('keydown', kick, true);
+      if (!userOff && !songOn) play();
+    };
+    document.addEventListener('pointerdown', kick, true);
+    document.addEventListener('keydown', kick, true);
+    btn.addEventListener('click', e => { e.stopPropagation(); if (playing || want) { userOff = true; pause(); } else { userOff = false; play(); } });
+    // pause while she switches apps, carry on when she comes back
+    let wasOn = false;
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) { wasOn = playing || want; if (wasOn) pause(); }
+      else if (wasOn && !userOff && !songOn) play();
+    });
+    return {
+      songStarted() { songOn = true; pause(); },
+      songStopped() { songOn = false; if (!userOff) play(); }
+    };
+  })();
+
+  /* Spotify songs: playing one pauses the background music and any other song */
+  let spotifyAPI = null;
+  const songCtrls = [];
+  window.onSpotifyIframeApiReady = api => { spotifyAPI = api; if ($('#songRow').children.length) mountSongs(); };
+  { const s = document.createElement('script'); s.src = 'https://open.spotify.com/embed/iframe-api/v1'; s.async = true; document.head.appendChild(s); }
+  let resumeTimer = 0;
+  function mountSongs() {
+    [...$('#songRow').querySelectorAll('.song > div[data-id]')].forEach(holder => {
+      spotifyAPI.createController(holder, {uri: `spotify:track:${holder.dataset.id}`, width: '100%', height: 152}, ctrl => {
+        const me = {ctrl, playing: false};
+        songCtrls.push(me);
+        ctrl.addListener('playback_update', e => {
+          const nowPlaying = !e.data.isPaused;
+          if (nowPlaying && !me.playing) {
+            clearTimeout(resumeTimer);
+            songCtrls.forEach(o => { if (o !== me && o.playing) { o.playing = false; o.ctrl.pause(); } });
+            music.songStarted();
+          }
+          me.playing = nowPlaying;
+          if (!songCtrls.some(o => o.playing)) {
+            clearTimeout(resumeTimer);
+            resumeTimer = setTimeout(() => { if (!songCtrls.some(o => o.playing)) music.songStopped(); }, 900);
+          }
+        });
+      });
+    });
+  }
+  // backup if the Spotify API is blocked: tapping into a song still pauses the background music
+  addEventListener('blur', () => setTimeout(() => {
+    const f = document.activeElement;
+    if (f && f.tagName === 'IFRAME' && f.closest('#songRow')) music.songStarted();
+  }, 0));
+
   let actx;
   const audio = () => (actx ||= new (window.AudioContext || window.webkitAudioContext)());
 
@@ -564,6 +650,30 @@
     setTimeout(() => { roseBox.remove(); document.body.classList.remove('noscroll'); }, 2600);
   }
 
+  /* ===== Journey: our picture follows the winding dashed path to the masjid ===== */
+  const JOURNEY_MS = 7000, JOURNEY_STOP = .95;          // stop just before the masjid
+  let journeyP = 0;
+  function placeTraveler(p) {
+    journeyP = p;
+    const route = $('#route'), trail = $('#trail'), L = route.getTotalLength();
+    const s = $('#routeSvg').getBoundingClientRect().width / 300;
+    const pt = route.getPointAtLength(L * JOURNEY_STOP * p);
+    $('#traveler').style.transform = `translate(${pt.x * s}px,${pt.y * s}px) translate(-50%,-80%)`;
+    trail.style.strokeDasharray = L;
+    trail.style.strokeDashoffset = L - L * JOURNEY_STOP * p;
+  }
+  function runJourney() {
+    const j = $('#journey'), t0 = performance.now();
+    const ease = t => t < .5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2;
+    j.classList.add('go');
+    (function step(now) {
+      const t = Math.min(1, (now - t0) / JOURNEY_MS);
+      placeTraveler(ease(t));
+      if (t < 1) requestAnimationFrame(step);
+      else { j.classList.add('arrived'); $('#continue').classList.add('go'); }
+    })(t0);
+  }
+
   /* ===== 3–6. Content ===== */
   function writeify(el) {
     const words = el.textContent.trim().split(/\s+/); el.textContent = '';
@@ -608,7 +718,8 @@
     (secret?.letter || []).forEach(line => $('#letterText').appendChild(Object.assign(document.createElement('span'), {className: 'ln', textContent: line})));
     // songs
     $('#songRow').innerHTML = SONGS.map(id =>
-      `<div class="song"><iframe src="https://open.spotify.com/embed/track/${id}?utm_source=generator" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="Spotify song"></iframe></div>`).join('');
+      `<div class="song"><div data-id="${id}"><iframe src="https://open.spotify.com/embed/track/${id}?utm_source=generator" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="Spotify song"></iframe></div></div>`).join('');
+    if (spotifyAPI) mountSongs();   // swap the plain embeds for controllable ones (pause each other + the music)
     // ending hearts
     const end = $('#ending');
     for (let i = 0; i < 46; i++) {
@@ -639,6 +750,8 @@
       if (p) $('#traveler').appendChild(Object.assign(new Image(), {src: URL.createObjectURL(new Blob([p], {type: 'image/png'})), alt: 'us', decoding: 'async'}));
     }).catch(() => {});
     $('#nextBtn').addEventListener('click', () => $('#soon').scrollIntoView({behavior: 'smooth'}));
+    placeTraveler(0);
+    addEventListener('resize', () => placeTraveler(journeyP));
     // countdown to 1 July 2027
     const days = Math.ceil((new Date(2027, 6, 1) - new Date()) / 864e5);
     $('#countdown').textContent = days > 0 ? `${days} DAYS TO GO` : 'OPENING SOON';
@@ -653,8 +766,7 @@
         lines.forEach((l, i) => setTimeout(() => l.classList.add('go'), 1200 + i * 1500));
         setTimeout(() => $('#sign').classList.add('go'), 1200 + lines.length * 1500 + 300);
       } else if (el.id === 'journey') {
-        setTimeout(() => el.classList.add('go'), 400);
-        setTimeout(() => { el.classList.add('arrived'); $('#continue').classList.add('go'); }, 5600);
+        setTimeout(runJourney, 400);
       } else el.classList.add('go');
       io.unobserve(el);
     }), {threshold: .5});
