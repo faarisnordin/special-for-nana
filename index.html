@@ -46,13 +46,18 @@
 
   /* ---------- 2b. Rose wall ---------- */
   #roses{position:fixed;inset:0;z-index:30;pointer-events:none;overflow:hidden}
-  .rose{position:absolute;will-change:opacity,transform;transform:scale(0);transition:transform .5s cubic-bezier(.2,1.6,.4,1)}
-  .rose.in{transform:scale(1)}
-  .rose svg{width:100%;height:100%;display:block;filter:drop-shadow(0 3px 4px rgba(0,0,0,.25))}
+  .rose{position:absolute;will-change:opacity,transform;transition:opacity .8s ease,transform .8s ease}
+  .rose svg{width:100%;height:100%;display:block;overflow:visible;filter:drop-shadow(0 3px 4px rgba(0,0,0,.25))}
+  /* bloom: petals open from the centre outward */
+  .rose g{transform:scale(0) rotate(-70deg);transition:transform .9s cubic-bezier(.2,1.35,.4,1)}
+  .rose.in g{transform:none}
+  .rose.in g.i{transition-delay:.12s} .rose.in g.m{transition-delay:.26s} .rose.in g.o{transition-delay:.4s}
+  .rose.out{opacity:0;transform:scale(1.35) rotate(15deg)}
+  body.noscroll{overflow:hidden}
 
   /* ---------- 3. Photo section ---------- */
-  #photos{position:relative;height:220vh}
-  #photos .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;
+  #photos{position:relative}
+  #photos .stage{position:relative;height:100vh;height:100svh;overflow:hidden;
     background:radial-gradient(ellipse at 50% 40%,#b0121f 0%,#8a0b16 45%,#5a050c 100%)}
   .polaroid{position:absolute;background:#fbf8f5;box-shadow:0 8px 18px rgba(0,0,0,.35);border-radius:2px}
   .polaroid .ph{position:relative;width:100%;aspect-ratio:1/1;overflow:hidden;background:linear-gradient(135deg,#8a6a66,#4a2f2d)}
@@ -295,12 +300,12 @@
     }).join('');
     const rot = Math.random() * 6;
     return `<svg viewBox="-50 -50 100 100">
-      ${ring(9, 27, 21, shade(c, -18), rot)}
-      ${ring(8, 18, 17, c, rot + .4)}
-      ${ring(6, 10, 13, shade(c, 18), rot + .9)}
-      ${ring(5, 4.5, 9, shade(c, -8), rot + 1.3)}
+      <g class="o">${ring(9, 27, 21, shade(c, -18), rot)}</g>
+      <g class="m">${ring(8, 18, 17, c, rot + .4)}</g>
+      <g class="i">${ring(6, 10, 13, shade(c, 18), rot + .9)}</g>
+      <g class="c">${ring(5, 4.5, 9, shade(c, -8), rot + 1.3)}
       <circle r="7" fill="${shade(c, -35)}"/>
-      <path d="M-4 0a4 4 0 1 1 4 4a2.5 2.5 0 1 1 -2.5-2.5" fill="none" stroke="${shade(c, 30)}" stroke-width="1.4"/>
+      <path d="M-4 0a4 4 0 1 1 4 4a2.5 2.5 0 1 1 -2.5-2.5" fill="none" stroke="${shade(c, 30)}" stroke-width="1.4"/></g>
     </svg>`;
   }
 
@@ -325,7 +330,13 @@
         setTimeout(() => el.classList.add('in'), 40 + Math.random() * 700);
       }
     }
-    onScroll();
+    document.body.classList.add('noscroll');
+    // let them bloom, hold a moment, then clear from the centre outward to reveal the photos
+    setTimeout(() => {
+      roses.forEach(r => setTimeout(() => r.el.classList.add('out'), r.t * 1000));
+      setTimeout(() => $('#t1').classList.add('go'), 700);
+      setTimeout(() => { box.remove(); document.body.classList.remove('noscroll'); }, 2000);
+    }, 3000);
   }
 
   /* ===== 3–6. Content ===== */
@@ -391,16 +402,6 @@
     io.observe($('#letterText')); io.observe($('#t2'));
   }
 
-  // scrolling clears the rose wall
-  let t1Done = false;
-  function onScroll() {
-    const p = scrollY / (innerHeight * .9);
-    for (const r of roses) r.el.style.opacity = Math.max(0, Math.min(1, (r.t + .25 - p) / .25));
-    const box = $('#roses');
-    if (box) box.style.visibility = p > 1.3 ? 'hidden' : 'visible';
-    if (!t1Done && roses.length && p > .85) { t1Done = true; $('#t1').classList.add('go'); }
-  }
-  addEventListener('scroll', onScroll, {passive: true});
 })();
 </script>
 </body>
