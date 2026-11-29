@@ -16,22 +16,38 @@
   .hidden{display:none!important}
 
   /* ---------- 1. Passcode lock ---------- */
-  #lock{position:fixed;inset:0;z-index:50;background:#f4f2f1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;transition:opacity .6s}
+  #lock{position:fixed;inset:0;z-index:50;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:24px 16px;transition:opacity .6s;
+        background:linear-gradient(160deg,#fff6f3 0%,#fbe3e6 45%,#f3d9ea 75%,#fde9de 100%)}
   #lock.out{opacity:0;pointer-events:none}
-  #lock .heart{width:46px;height:46px;color:#d0142c;animation:beat 1.6s ease-in-out infinite}
+  /* soft drifting colour blobs = smooth wallpaper */
+  #lock .blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.55;z-index:0;pointer-events:none;animation:drift 18s ease-in-out infinite alternate}
+  #lock .b1{width:70vmax;height:70vmax;left:-25vmax;top:-30vmax;background:#ffc6cf}
+  #lock .b2{width:60vmax;height:60vmax;right:-25vmax;bottom:-25vmax;background:#e9c7ee;animation-duration:22s;animation-direction:alternate-reverse}
+  #lock .b3{width:45vmax;height:45vmax;left:30%;top:45%;background:#ffe0cc;animation-duration:26s}
+  @keyframes drift{0%{transform:translate(0,0) scale(1)}50%{transform:translate(6vmax,4vmax) scale(1.08)}100%{transform:translate(-4vmax,7vmax) scale(.95)}}
+  #lock .petal{position:absolute;bottom:-30px;z-index:0;color:#f4a7b4;opacity:.5;pointer-events:none;animation:rise linear infinite}
+  @keyframes rise{0%{transform:translateY(0) rotate(0)}100%{transform:translateY(-115vh) rotate(260deg);opacity:0}}
+  #lock > :not(.blob):not(.petal){position:relative;z-index:1}
+  #lock .heart{width:44px;height:44px;color:#e2526a;filter:drop-shadow(0 4px 10px rgba(226,82,106,.35));animation:beat 1.6s ease-in-out infinite}
   @keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.15)}30%{transform:scale(1)}45%{transform:scale(1.1)}}
-  .dots{display:flex;gap:12px}
-  .dot{width:12px;height:12px;border-radius:50%;border:1.5px solid #d6a0a6;transition:background .15s,border-color .15s,transform .15s}
-  .dot.on{background:#d0142c;border-color:#d0142c;transform:scale(1.1)}
+  .lock-title{font:400 34px/1 'Great Vibes',cursive;color:#b8455a;margin-top:-6px}
+  .dots{display:flex;gap:14px}
+  .dot{width:13px;height:13px;border-radius:50%;border:1.5px solid #e6a3ae;background:rgba(255,255,255,.5);transition:background .15s,border-color .15s,transform .15s}
+  .dot.on{background:#e2526a;border-color:#e2526a;transform:scale(1.15);box-shadow:0 0 8px rgba(226,82,106,.5)}
   .dots.bad .dot{border-color:#d0142c}
-  .pad{display:grid;grid-template-columns:repeat(3,72px);gap:16px 26px}
-  .key{width:72px;height:72px;border-radius:50%;border:0;background:#e7e4e3;color:#444;font:400 26px/1 Georgia,serif;cursor:pointer;transition:transform .08s,background .15s;user-select:none;touch-action:manipulation}
-  .key:active{transform:scale(.92);background:#d9d4d3}
-  .key.alt{background:#f6d4d8;color:#c8162a;font-size:18px}
-  .key.alt:active{background:#efbcc2}
+  .pad{display:grid;grid-template-columns:repeat(3,72px);gap:16px 24px}
+  .key{width:72px;height:72px;border-radius:50%;border:1px solid rgba(255,255,255,.85);background:rgba(255,255,255,.45);
+       -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 6px 18px rgba(200,110,130,.18),inset 0 1px 0 rgba(255,255,255,.9);
+       color:#8a3b4c;font:400 28px/1 Georgia,serif;cursor:pointer;transition:transform .08s,background .2s,box-shadow .2s;user-select:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+  .key:active{transform:scale(.92);background:rgba(244,167,180,.55);box-shadow:0 2px 8px rgba(200,110,130,.25)}
+  .key.alt{background:transparent;border-color:transparent;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;color:#c0566a;font-size:20px}
+  .key.alt:active{background:rgba(244,167,180,.3)}
   .shake{animation:shake .45s cubic-bezier(.36,.07,.19,.97)}
   @keyframes shake{10%,90%{transform:translateX(-2px)}20%,80%{transform:translateX(5px)}30%,50%,70%{transform:translateX(-9px)}40%,60%{transform:translateX(9px)}}
-  .lock-hint{font:400 13px/1.4 Georgia,serif;color:#a08a8c;letter-spacing:.06em;min-height:18px}
+  .lock-hint{font:italic 400 14px/1.4 'Playfair Display',Georgia,serif;color:#c0566a;letter-spacing:.04em;min-height:20px}
+  .pin-note{max-width:310px;margin-top:4px;padding:10px 18px;border-radius:18px;background:rgba(255,255,255,.5);border:1px solid rgba(255,255,255,.8);
+            -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);font:400 13px/1.45 'Playfair Display',Georgia,serif;font-style:italic;color:#9a4a5a;text-align:center}
+  @media (max-height:680px){.pad{gap:12px 22px}.key{width:64px;height:64px;font-size:25px}.pad{grid-template-columns:repeat(3,64px)}#lock{gap:14px}}
 
   /* ---------- 2a. Heart padlock opening ---------- */
   #unlock{position:fixed;inset:0;z-index:45;background:#f4f2f1;display:flex;align-items:center;justify-content:center;transition:opacity .7s}
@@ -124,7 +140,9 @@
 
 <!-- 1. Passcode -->
 <section id="lock" aria-label="Enter passcode">
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
   <svg class="heart" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.3 3 4.5 6.6 4.5c2.1 0 3.6 1.2 4.4 2.5.8-1.3 2.3-2.5 4.4-2.5 3.6 0 5.7 3.8 4.2 7.2C19.5 16.4 12 21 12 21z"/></svg>
+  <div class="lock-title">for you, my love</div>
   <div class="dots" id="dots"></div>
   <div class="lock-hint" id="hint"></div>
   <div class="pad" id="pad">
@@ -133,6 +151,7 @@
     <button class="key" data-k="7">7</button><button class="key" data-k="8">8</button><button class="key" data-k="9">9</button>
     <button class="key alt" data-k="C" aria-label="Clear">C</button><button class="key" data-k="0">0</button><button class="key alt" data-k="B" aria-label="Delete">&#9003;</button>
   </div>
+  <div class="pin-note">PIN akan diberikan sehari sebelum majlis tunang 💌</div>
 </section>
 
 <!-- 2a. Heart padlock -->
@@ -215,6 +234,14 @@
 
   /* ===== 1. Passcode ===== */
   const dots = $('#dots'), pad = $('#pad'), hint = $('#hint');
+  // a few soft hearts floating up behind the keypad
+  for (let i = 0; i < 10; i++) {
+    const p = document.createElement('div'), s = 10 + Math.random() * 14;
+    p.className = 'petal';
+    p.style.cssText = `left:${Math.random() * 100}%;width:${s}px;height:${s}px;animation-duration:${14 + Math.random() * 12}s;animation-delay:${-Math.random() * 20}s`;
+    p.innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor" width="100%" height="100%"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.3 3 4.5 6.6 4.5c2.1 0 3.6 1.2 4.4 2.5.8-1.3 2.3-2.5 4.4-2.5 3.6 0 5.7 3.8 4.2 7.2C19.5 16.4 12 21 12 21z"/></svg>';
+    $('#lock').appendChild(p);
+  }
   for (let i = 0; i < 6; i++) dots.appendChild(Object.assign(document.createElement('div'), {className: 'dot'}));
   let entry = '', busy = false;
   const paint = () => [...dots.children].forEach((d, i) => d.classList.toggle('on', i < entry.length));
