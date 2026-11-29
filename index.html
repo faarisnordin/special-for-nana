@@ -113,10 +113,30 @@
 
   /* ---------- 4. Love letter ---------- */
   #letter{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:40px;padding:80px 18px}
-  .card{width:min(620px,100%);padding:34px 26px 38px;border-radius:14px;background:rgba(0,0,0,.14);
-    border:1px solid rgba(255,255,255,.12);box-shadow:0 20px 50px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.08)}
-  .card h3{margin:0 0 18px;text-align:center;font:600 30px/1.2 'Dancing Script',cursive}
-  .card p{margin:0;font:500 clamp(19px,4.6vw,24px)/1.75 'Dancing Script',cursive;text-align:center}
+  #letter{position:relative;overflow:hidden}
+  #letter > :not(.lv){position:relative;z-index:1}
+  /* envelope: back + open flap behind the letter, front pocket over the letter's bottom */
+  .envelope{position:relative;width:min(560px,100%);padding:0 12px;margin-top:70px;filter:drop-shadow(0 22px 30px rgba(0,0,0,.4))}
+  .env-back{position:absolute;left:0;right:0;bottom:0;height:230px;border-radius:0 0 14px 14px;background:linear-gradient(#e58e9c,#d9707f)}
+  .env-flap{position:absolute;left:0;right:0;bottom:229px;height:120px;background:linear-gradient(to top,#e58e9c,#f0aab5);clip-path:polygon(0 100%,50% 0,100% 100%)}
+  .env-front{position:absolute;left:0;right:0;bottom:0;height:160px;z-index:3;border-radius:0 0 14px 14px;
+    background:linear-gradient(160deg,#f9d3d8,#f1b3bd 60%,#ec9fac);clip-path:polygon(0 0,50% 52%,100% 0,100% 100%,0 100%)}
+  .env-front::before,.env-front::after{content:'';position:absolute;top:0;width:50%;height:100%;background:rgba(255,255,255,.12)}
+  .env-front::before{left:0;clip-path:polygon(0 0,100% 52%,0 100%)} .env-front::after{right:0;clip-path:polygon(100% 0,0 52%,100% 100%);background:rgba(0,0,0,.04)}
+  .seal{position:absolute;left:50%;bottom:58px;z-index:4;width:54px;height:54px;margin-left:-27px;border-radius:50%;
+    background:radial-gradient(circle at 35% 30%,#e8324a,#a50d22);box-shadow:0 3px 8px rgba(0,0,0,.35),inset 0 0 0 4px rgba(255,255,255,.12);display:grid;place-items:center;color:#ffd5dc;animation:beat 1.8s ease-in-out infinite}
+  .seal svg{width:24px;height:24px}
+  .card{position:relative;z-index:2;width:100%;padding:30px 16px 196px;border-radius:10px;color:#8a1c2b;
+    background:linear-gradient(#fffaf4,#fdf0ea);
+    box-shadow:0 -4px 18px rgba(0,0,0,.18);transform:translateY(150px);transition:transform 1.4s cubic-bezier(.3,1.1,.4,1)}
+  .envelope.open .card{transform:none}
+  .card h3{margin:0 0 18px;text-align:center;font:700 32px/1.2 'Dancing Script',cursive;color:#b0172f}
+  .card p{margin:0;font:500 clamp(17px,4.4vw,24px)/1.75 'Dancing Script',cursive;text-align:center}
+  /* floating "love" words and hearts around the envelope */
+  .lv{position:absolute;bottom:-50px;z-index:0;pointer-events:none;color:#ff6b81;animation:lvUp linear infinite}
+  .lv.word{font:400 26px/1 'Great Vibes',cursive;color:#ffc2cc}
+  .lv > *{display:block;animation:sway ease-in-out infinite alternate}
+  @keyframes lvUp{0%{transform:translateY(0);opacity:0}10%{opacity:var(--o,.8)}85%{opacity:var(--o,.8)}100%{transform:translateY(calc(-1 * var(--travel,100vh)));opacity:0}}
   .card .ln{display:block;clip-path:inset(0 100% 0 0);transition:clip-path 1.6s linear}
   .card .ln.go{clip-path:inset(0 0 0 0)}
   .sign{font:400 clamp(30px,8vw,44px)/1 'Great Vibes',cursive;text-align:center;opacity:0;transition:opacity 1.2s}
@@ -196,10 +216,16 @@
 
   <!-- 4. Letter -->
   <section id="letter">
-    <div class="card">
-      <h3>My Dearest,</h3>
-      <!-- The letter is stored encrypted in photos/secret.enc and filled in after unlock. -->
-      <p id="letterText"></p>
+    <div class="envelope" id="envelope">
+      <div class="env-flap"></div>
+      <div class="env-back"></div>
+      <div class="card">
+        <h3>My Dearest,</h3>
+        <!-- The letter is stored encrypted in photos/secret.enc and filled in after unlock. -->
+        <p id="letterText"></p>
+      </div>
+      <div class="env-front"></div>
+      <div class="seal"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.3 3 4.5 6.6 4.5c2.1 0 3.6 1.2 4.4 2.5.8-1.3 2.3-2.5 4.4-2.5 3.6 0 5.7 3.8 4.2 7.2C19.5 16.4 12 21 12 21z"/></svg></div>
     </div>
     <div class="sign" id="sign">With all my love</div>
     <div class="label">KEEP SCROLLING</div>
@@ -508,6 +534,20 @@
       h.innerHTML = `<svg viewBox="0 0 24 24" fill="currentColor" style="animation-duration:${1.5 + Math.random() * 2}s"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.3 3 4.5 6.6 4.5c2.1 0 3.6 1.2 4.4 2.5.8-1.3 2.3-2.5 4.4-2.5 3.6 0 5.7 3.8 4.2 7.2C19.5 16.4 12 21 12 21z"/></svg>`;
       end.insertBefore(h, end.firstChild);
     }
+    // "love" words and hearts drifting up around the envelope
+    const HEART = '<svg viewBox="0 0 24 24" fill="currentColor" width="100%" height="100%"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.3 3 4.5 6.6 4.5c2.1 0 3.6 1.2 4.4 2.5.8-1.3 2.3-2.5 4.4-2.5 3.6 0 5.7 3.8 4.2 7.2C19.5 16.4 12 21 12 21z"/></svg>';
+    const LOVE_WORDS = ['love', 'love you', 'sayang', 'forever', 'xoxo'];
+    const letterSec = $('#letter');
+    for (let i = 0; i < 22; i++) {
+      const v = document.createElement('div'), word = i % 3 === 0, s = 12 + Math.random() * 22;
+      v.className = 'lv' + (word ? ' word' : '');
+      v.style.cssText = `left:${(Math.random() * 96).toFixed(1)}%;--o:${(.45 + Math.random() * .45).toFixed(2)};animation-duration:${9 + Math.random() * 9}s;animation-delay:${-Math.random() * 18}s` +
+        (word ? `;font-size:${20 + Math.random() * 14}px` : `;width:${s}px;height:${s}px`);
+      v.innerHTML = `<span style="animation-duration:${1.6 + Math.random() * 2}s;${word ? '' : 'width:100%;height:100%'}">${word ? LOVE_WORDS[i / 3 % LOVE_WORDS.length | 0] : HEART}</span>`;
+      letterSec.insertBefore(v, letterSec.firstChild);
+    }
+    const setTravel = () => letterSec.style.setProperty("--travel", (letterSec.offsetHeight + 80) + "px");
+    setTravel(); new ResizeObserver(setTravel).observe(letterSec);
     writeify($('#t1')); writeify($('#t2'));
 
     // reveal when scrolled into view
@@ -515,9 +555,10 @@
       if (!e.isIntersecting) return;
       const el = e.target;
       if (el.id === 'letterText') {
+        $('#envelope').classList.add('open');                  // letter slides up out of the envelope first
         const lines = [...el.querySelectorAll('.ln')];
-        lines.forEach((l, i) => setTimeout(() => l.classList.add('go'), i * 1500));
-        setTimeout(() => $('#sign').classList.add('go'), lines.length * 1500 + 300);
+        lines.forEach((l, i) => setTimeout(() => l.classList.add('go'), 1200 + i * 1500));
+        setTimeout(() => $('#sign').classList.add('go'), 1200 + lines.length * 1500 + 300);
       } else el.classList.add('go');
       io.unobserve(el);
     }), {threshold: .5});
