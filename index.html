@@ -28,7 +28,16 @@
   @keyframes drift{0%{transform:translate(0,0) scale(1)}50%{transform:translate(6vmax,4vmax) scale(1.08)}100%{transform:translate(-4vmax,7vmax) scale(.95)}}
   #lock .petal{position:absolute;bottom:-30px;z-index:0;color:#f4a7b4;opacity:.5;pointer-events:none;animation:rise linear infinite}
   @keyframes rise{0%{transform:translateY(0) rotate(0)}100%{transform:translateY(-115vh) rotate(260deg);opacity:0}}
-  #lock > :not(.blob):not(.petal){position:relative;z-index:1}
+  #lock > :not(.blob):not(.petal):not(.frame){position:relative;z-index:1}
+  /* lovely-but-simple frame: thin double rose line with a small heart on each corner; scales with the screen */
+  #lock{--fi:clamp(10px,2.4vmin,26px);--fr:clamp(18px,4vmin,36px)}
+  #lock .frame{position:absolute;inset:var(--fi);z-index:0;pointer-events:none;border:1.5px solid rgba(214,74,100,.5);border-radius:var(--fr)}
+  #lock .frame::before{content:'';position:absolute;inset:5px;border:1px solid rgba(214,74,100,.25);border-radius:calc(var(--fr) - 5px)}
+  #lock .frame i{position:absolute;width:16px;height:16px;color:#e2526a;--c:calc(var(--fr) * .29 - 8px - 1px)}
+  #lock .frame i svg{display:block;width:100%;height:100%}
+  #lock .frame .tl{left:var(--c);top:var(--c);transform:rotate(-45deg)} #lock .frame .tr{right:var(--c);top:var(--c);transform:rotate(45deg)}
+  #lock .frame .bl{left:var(--c);bottom:var(--c);transform:rotate(-135deg)} #lock .frame .br{right:var(--c);bottom:var(--c);transform:rotate(135deg)}
+  body.locked .music-btn{top:calc(clamp(10px,2.4vmin,26px) + 16px);right:calc(clamp(10px,2.4vmin,26px) + 20px);width:38px;height:38px}
   #lock .heart{width:44px;height:44px;color:#e2526a;filter:drop-shadow(0 4px 10px rgba(226,82,106,.35));animation:beat 1.6s ease-in-out infinite}
   @keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.15)}30%{transform:scale(1)}45%{transform:scale(1.1)}}
   .lock-title{font:400 clamp(26px,8vw,36px)/1.15 'Great Vibes',cursive;color:#b8455a;margin-top:-6px;text-align:center;max-width:calc(100vw - 32px);
@@ -66,6 +75,10 @@
   .pin-note{max-width:310px;margin-top:4px;padding:10px 18px;border-radius:18px;background:rgba(255,255,255,.5);border:1px solid rgba(255,255,255,.8);
             -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);font:400 13px/1.45 'Playfair Display',Georgia,serif;font-style:italic;color:#9a4a5a;text-align:center}
   @media (max-height:680px){.pad{gap:12px 22px}.key{width:64px;height:64px;font-size:25px}.pad{grid-template-columns:repeat(3,64px)}#lock{gap:14px}}
+  /* short phones (e.g. 320x568): keep everything inside the frame and clear of the music button */
+  @media (max-height:640px){#lock{gap:9px;padding:58px 16px 22px}.pad{grid-template-columns:repeat(3,56px);gap:9px 20px}.key{width:56px;height:56px;font-size:22px}
+    .title-wrap .lock-title{font-size:23px;padding:8px 22px 10px}#lock .title-wrap .heart{width:36px;height:36px;margin-top:-18px}.title-wrap .env{width:46px;height:46px;margin-top:-25px}
+    .lock-hint{min-height:14px;font-size:12px}.pin-note{padding:7px 14px;font-size:12px}}
 
   /* ---------- 2a. Heart padlock opening ---------- */
   #unlock{position:fixed;inset:0;z-index:45;background:var(--blush);display:flex;align-items:center;justify-content:center;transition:opacity .7s}
@@ -156,14 +169,13 @@
   .song:nth-child(even){margin-top:46px}
   .song iframe{display:block;width:100%;height:152px;border:0;border-radius:12px}
 
-  /* background music button (all pages) + hidden YouTube player */
+  /* background music button (all pages) */
   .music-btn{position:fixed;top:14px;right:14px;z-index:60;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.7);
     background:rgba(226,82,106,.85);color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25);-webkit-tap-highlight-color:transparent}
   .music-btn svg{width:20px;height:20px}
   .music-btn.playing svg{animation:spin 4s linear infinite}
   .music-btn:not(.playing)::after{content:'';position:absolute;width:26px;height:2px;background:#fff;transform:rotate(-45deg);border-radius:2px}
   @keyframes spin{to{transform:rotate(360deg)}}
-  .yt-music{position:fixed;left:0;bottom:0;width:200px;height:200px;opacity:0;pointer-events:none;z-index:-1;overflow:hidden}
 
   /* ---------- 6. Ending ---------- */
   #ending{position:relative;min-height:100vh;min-height:100svh;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:28px;padding:70px 16px 54px}
@@ -215,6 +227,7 @@
 <!-- 1. Passcode -->
 <section id="lock" aria-label="Enter passcode">
   <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+  <div class="frame" aria-hidden="true"><i class="tl"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.3 3 4.5 6.6 4.5c2.1 0 3.6 1.2 4.4 2.5.8-1.3 2.3-2.5 4.4-2.5 3.6 0 5.7 3.8 4.2 7.2C19.5 16.4 12 21 12 21z"/></svg></i><i class="tr"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.3 3 4.5 6.6 4.5c2.1 0 3.6 1.2 4.4 2.5.8-1.3 2.3-2.5 4.4-2.5 3.6 0 5.7 3.8 4.2 7.2C19.5 16.4 12 21 12 21z"/></svg></i><i class="bl"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.3 3 4.5 6.6 4.5c2.1 0 3.6 1.2 4.4 2.5.8-1.3 2.3-2.5 4.4-2.5 3.6 0 5.7 3.8 4.2 7.2C19.5 16.4 12 21 12 21z"/></svg></i><i class="br"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.3 3 4.5 6.6 4.5c2.1 0 3.6 1.2 4.4 2.5.8-1.3 2.3-2.5 4.4-2.5 3.6 0 5.7 3.8 4.2 7.2C19.5 16.4 12 21 12 21z"/></svg></i></div>
   <div class="title-wrap">
     <svg class="env" viewBox="0 0 48 48" aria-hidden="true">
       <rect x="6" y="20" width="36" height="22" rx="3" fill="#f7b6c2"/>
@@ -252,11 +265,10 @@
 <!-- 2b. Roses -->
 <div id="roses" class="hidden"></div>
 
-<!-- background music (YouTube, hidden player) + toggle -->
+<!-- background music toggle -->
 <button class="music-btn" id="musicBtn" aria-label="Play / pause music">
   <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 18.5a3 3 0 1 1-2-2.83V5.5l12-2.5v12a3 3 0 1 1-2-2.83V6.47L9 8.1z"/></svg>
 </button>
-<div class="yt-music"><div id="ytPlayer"></div></div>
 
 <main id="main" class="hidden">
   <!-- 3. Photos (sticky while roses clear) -->
@@ -357,23 +369,16 @@
 
   const $ = s => document.querySelector(s);
 
-  /* ===== Background music (YouTube), from the PIN page to the end ===== */
-  const MUSIC_ID = 'Qht_o4F7ltg';
+  /* ===== Background music: "Love Story" guitar cover (music.mp3, no ads), from the PIN page to the end ===== */
   const music = (() => {
     const btn = $('#musicBtn');
-    let player = null, ready = false, want = false, playing = false, userOff = false, songOn = false;
-    window.onYouTubeIframeAPIReady = () => {
-      player = new YT.Player('ytPlayer', {width: 200, height: 200, videoId: MUSIC_ID,
-        playerVars: {autoplay: 0, controls: 0, disablekb: 1, fs: 0, loop: 1, playlist: MUSIC_ID, playsinline: 1, rel: 0},
-        events: {
-          onReady: () => { ready = true; player.setVolume(65); if (want) { player.unMute(); player.playVideo(); } },
-          onStateChange: e => { playing = e.data === YT.PlayerState.PLAYING || e.data === YT.PlayerState.BUFFERING; btn.classList.toggle('playing', playing); },
-          onError: () => btn.classList.add('hidden')
-        }});
-    };
-    const s = document.createElement('script'); s.src = 'https://www.youtube.com/iframe_api'; document.head.appendChild(s);
-    const play = () => { want = true; if (ready) { player.unMute(); player.playVideo(); } };
-    const pause = () => { want = false; if (ready) player.pauseVideo(); };
+    const audio = new Audio('music.mp3'); audio.loop = true; audio.preload = 'auto'; audio.volume = .7;
+    let want = false, userOff = false, songOn = false;
+    const sync = () => btn.classList.toggle('playing', !audio.paused);
+    audio.addEventListener('play', sync); audio.addEventListener('pause', sync);
+    audio.addEventListener('error', () => btn.classList.add('hidden'));
+    const play = () => { want = true; audio.play().catch(() => {}); };
+    const pause = () => { want = false; audio.pause(); };
     // start with her very first tap on the PIN page (browsers only allow sound after a tap)
     const kick = e => {
       if (e.target.closest && e.target.closest('#musicBtn')) return;      // the button handles itself
@@ -382,11 +387,11 @@
     };
     document.addEventListener('pointerdown', kick, true);
     document.addEventListener('keydown', kick, true);
-    btn.addEventListener('click', e => { e.stopPropagation(); if (playing || want) { userOff = true; pause(); } else { userOff = false; play(); } });
+    btn.addEventListener('click', e => { e.stopPropagation(); if (!audio.paused || want) { userOff = true; pause(); } else { userOff = false; play(); } });
     // pause while she switches apps, carry on when she comes back
     let wasOn = false;
     document.addEventListener('visibilitychange', () => {
-      if (document.hidden) { wasOn = playing || want; if (wasOn) pause(); }
+      if (document.hidden) { wasOn = !audio.paused; if (wasOn) pause(); }
       else if (wasOn && !userOff && !songOn) play();
     });
     return {
