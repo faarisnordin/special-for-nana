@@ -33,11 +33,20 @@
   .lock-title{font:400 clamp(26px,8vw,36px)/1.15 'Great Vibes',cursive;color:#b8455a;margin-top:-6px;text-align:center;max-width:calc(100vw - 32px);
     padding:12px 20px 14px;border-radius:24px;border:2px dashed #eea0b0;outline:5px solid rgba(255,255,255,.55);outline-offset:3px;
     background:rgba(255,255,255,.4);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 8px 22px rgba(226,82,106,.15)}
-  .lock-title::before,.lock-title::after{content:'';position:absolute;width:20px;height:20px;background:#ef7f95;
-    -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 21s-7.5-4.6-9.6-9.3C.9 8.3 3 4.5 6.6 4.5c2.1 0 3.6 1.2 4.4 2.5.8-1.3 2.3-2.5 4.4-2.5 3.6 0 5.7 3.8 4.2 7.2C19.5 16.4 12 21 12 21z'/%3E%3C/svg%3E") center/contain no-repeat;
-            mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 21s-7.5-4.6-9.6-9.3C.9 8.3 3 4.5 6.6 4.5c2.1 0 3.6 1.2 4.4 2.5.8-1.3 2.3-2.5 4.4-2.5 3.6 0 5.7 3.8 4.2 7.2C19.5 16.4 12 21 12 21z'/%3E%3C/svg%3E") center/contain no-repeat}
-  .lock-title::before{top:-13px;left:-11px;transform:rotate(-20deg)}
-  .lock-title::after{bottom:-13px;right:-11px;transform:rotate(20deg);width:16px;height:16px;background:#f4a7b4}
+  /* title card with the envelope on its left edge and the beating heart on its right edge */
+  .title-wrap{position:relative;padding:0 22px}
+  .title-wrap .lock-title{padding:12px 26px 14px;margin-top:0;max-width:calc(100vw - 48px)}
+  .title-wrap .heart,.title-wrap .env{position:absolute;top:50%;margin-top:-22px;z-index:2}
+  .title-wrap .heart{right:0}
+  .title-wrap .env{left:-6px;width:56px;height:56px;margin-top:-30px;filter:drop-shadow(0 4px 10px rgba(226,82,106,.3));animation:bob 3.2s ease-in-out infinite}
+  @keyframes bob{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-4px) rotate(4deg)}}
+  .env .flap{transform-box:view-box;transform-origin:24px 21px;animation:3.2s linear infinite}
+  .env .flap.front{animation-name:flapF}
+  .env .flap.back{animation-name:flapB;transform:scaleY(0)}
+  @keyframes flapF{0%,12%,88%,100%{transform:scaleY(1)}20%,80%{transform:scaleY(0)}}
+  @keyframes flapB{0%,20%,80%,100%{transform:scaleY(0)}28%,72%{transform:scaleY(-1)}}
+  .env .paper{animation:paper 3.2s ease-in-out infinite}
+  @keyframes paper{0%,28%,76%,100%{transform:translateY(0)}42%,64%{transform:translateY(-14px)}}
   .lock-title b{font:600 .62em/1 Cinzel,Georgia,serif;letter-spacing:.08em;color:#c0405a;margin-right:-.08em}
   .dots{display:flex;gap:14px}
   .dot{width:13px;height:13px;border-radius:50%;border:1.5px solid #e6a3ae;background:rgba(255,255,255,.5);transition:background .15s,border-color .15s,transform .15s}
@@ -149,8 +158,18 @@
 <!-- 1. Passcode -->
 <section id="lock" aria-label="Enter passcode">
   <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
-  <svg class="heart" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.3 3 4.5 6.6 4.5c2.1 0 3.6 1.2 4.4 2.5.8-1.3 2.3-2.5 4.4-2.5 3.6 0 5.7 3.8 4.2 7.2C19.5 16.4 12 21 12 21z"/></svg>
-  <div class="lock-title">for <b>YOU</b>, my<br><span style="white-space:nowrap"><b>ONE</b> and <b>ONLY LOVE</b></span></div>
+  <div class="title-wrap">
+    <svg class="env" viewBox="0 0 48 48" aria-hidden="true">
+      <rect x="6" y="20" width="36" height="22" rx="3" fill="#f7b6c2"/>
+      <path class="flap back" d="M6 21h36L24 34z" fill="#d94861"/>
+      <g class="paper"><rect x="11" y="22" width="26" height="18" rx="2" fill="#fff" stroke="#f1c5cd"/>
+        <path d="M24 33s-4.2-2.6-5.4-5.2c-.8-1.9.4-4 2.4-4 1.2 0 2 .7 2.5 1.4.5-.7 1.3-1.4 2.5-1.4 2 0 3.2 2.1 2.4 4C28.2 30.4 24 33 24 33z" fill="#e2526a"/></g>
+      <path d="M6 22 24 34 42 22V39a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3z" fill="#f39aac"/>
+      <path class="flap front" d="M6 21h36L24 34z" fill="#e2526a"/>
+    </svg>
+    <div class="lock-title">for <b>YOU</b>, my<br><span style="white-space:nowrap"><b>ONE</b> and <b>ONLY LOVE</b></span></div>
+    <svg class="heart" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.3 3 4.5 6.6 4.5c2.1 0 3.6 1.2 4.4 2.5.8-1.3 2.3-2.5 4.4-2.5 3.6 0 5.7 3.8 4.2 7.2C19.5 16.4 12 21 12 21z"/></svg>
+  </div>
   <div class="dots" id="dots"></div>
   <div class="lock-hint" id="hint"></div>
   <div class="pad" id="pad">
