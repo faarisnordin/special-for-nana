@@ -256,7 +256,7 @@
   #flash.on{opacity:1;transition:opacity .14s ease-out}
 
   /* ---------- 6c. Camera roll: a film strip flows out of the camera screen ---------- */
-  #camroll{position:relative;height:100vh;height:100svh;overflow:hidden;
+  #camroll{position:relative;height:100vh;height:100svh;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;
     background:radial-gradient(ellipse at 50% 78%,#a3172a 0%,#6d0811 55%,#3d0308 100%)}
   #camroll h2{position:absolute;left:0;right:0;top:max(50px,6svh);z-index:5;margin:0;text-align:center;
     font:italic 700 clamp(34px,9vw,60px)/1.1 'Playfair Display',serif;text-shadow:0 2px 0 rgba(0,0,0,.25),0 8px 20px rgba(0,0,0,.45)}
@@ -272,7 +272,7 @@
   .film .pic span{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
     color:rgba(255,255,255,.9);font:600 24px/1 'Dancing Script',cursive}
   .film .pic span small{font:500 9px/1 Cinzel,serif;letter-spacing:.22em;opacity:.8}
-  .film img,.screen img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .film img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}   /* keep faces in frame for tall photos */
   .big-cam{position:absolute;left:50%;bottom:max(62px,9svh);z-index:2;width:min(290px,76vw);opacity:0;
     transform:translateX(-50%) translateY(50px) scale(.9);transition:transform 1.1s cubic-bezier(.2,1.3,.4,1),opacity .8s;filter:drop-shadow(0 22px 26px rgba(0,0,0,.5))}
   #camroll.on .big-cam{opacity:1;transform:translateX(-50%)}
@@ -454,7 +454,7 @@
       </svg>
       <div class="screen" id="camScreen"><span>♡</span><div class="rec">REC</div></div>
     </div>
-    <div class="label tap">TAP TO CONTINUE</div>
+    <div class="label tap">SWIPE THE ROLL &middot; TAP TO CONTINUE</div>
   </section>
 
   <!-- 7. Next chapter, locked -->
@@ -482,7 +482,7 @@
   // Photos and the letter are encrypted with the passcode (PBKDF2-SHA256 -> AES-256-CBC + HMAC-SHA256).
   const SALT = '4gPzTA12gGgyPn/fY0OPcQ==', ITER = 310000;
   const PHOTO_COUNT = 15;            // photos/1.enc ... photos/15.enc
-  const ROLL_COUNT = 12;             // camera roll: roll/1.enc ... roll/12.enc (a missing one shows a numbered placeholder)
+  const ROLL_COUNT = 25;             // camera roll: roll/1.enc ... roll/25.enc (a missing one shows a numbered placeholder)
   const SONGS = [                    // Spotify track IDs
     '6Qyc6fS4DsZjB2mRW9DsQs', // Iris – The Goo Goo Dolls
     '4llK75pXNWZz6KAho2Gp16', // She Will Be Loved – Maroon 5
@@ -873,7 +873,7 @@
     }, 420);
   }
 
-  // Film strip: each frame flows up out of the camera screen, growing as it leaves and swaying like a ribbon.
+  // Camera roll: one continuous film strip running through the camera screen and up the page.
   let rollRaf = 0, rollVisible = true;
   function startRoll() {
     const sec = $('#camroll'), box = $('#roll'), screen = $('#camScreen');
@@ -902,22 +902,54 @@
       const n = ((k % ROLL_COUNT) + ROLL_COUNT) % ROLL_COUNT;
       return [makeFilm(n, box), makeFilm(n, inner)];
     }
+    // Position of the roll, in frames. It advances by itself, and she can also swipe / drag / mouse-wheel it
+    // up or down; when she lets go it glides on with a little momentum, then carries on by itself.
+    let t = 0, vel = 0, last = 0, fhNow = 150, dragging = false, everDragged = false, justDragged = false;
     let lastClip = '', lastSize = '';
+    let py = 0, pt = 0, moved = 0;
+    sec.addEventListener('pointerdown', e => {
+      dragging = true; everDragged = true; moved = 0; vel = 0; py = e.clientY; pt = performance.now();
+      sec.setPointerCapture?.(e.pointerId);
+    });
+    sec.addEventListener('pointermove', e => {
+      if (!dragging) return;
+      const now = performance.now(), dy = e.clientY - py, d = -dy / fhNow;   // finger up = roll moves up
+      t += d; moved += Math.abs(dy);
+      if (now > pt) vel = vel * .6 + (d / ((now - pt) / 1000)) * .4;
+      py = e.clientY; pt = now;
+    });
+    const release = () => {
+      if (!dragging) return;
+      dragging = false;
+      if (performance.now() - pt > 90) vel = 0;           // held still before letting go: no fling
+      vel = Math.max(-8, Math.min(8, vel));
+      if (moved > 8) { justDragged = true; setTimeout(() => justDragged = false, 50); }
+    };
+    sec.addEventListener('pointerup', release); sec.addEventListener('pointercancel', release);
+    sec.addEventListener('click', e => { if (justDragged) e.stopPropagation(); }, true);   // a swipe is not a "tap to continue"
+    sec.addEventListener('wheel', e => { e.preventDefault(); everDragged = true; t += e.deltaY / fhNow * .6; }, {passive: false});
+
     function step(now) {
       rollRaf = requestAnimationFrame(step);
+      const dt = last ? Math.min(.05, (now - last) / 1000) : 0; last = now;
       if (!rollVisible) return;
+      if (!dragging && now > t0) {
+        t += (SPEED + vel) * dt;
+        vel *= Math.pow(.04, dt);                          // momentum fades out in about a second
+      }
       const r = screen.getBoundingClientRect(), s0 = sec.getBoundingClientRect();
       const sLeft = r.left - s0.left, sTop = r.top - s0.top, sBottom = sTop + r.height;
       const fw = Math.round(r.width * .84);                                // a little narrower than the screen
       const fh = Math.max(15, Math.round(fw * .78 / 15) * 15);   // a multiple of the 15px sprocket spacing, so the holes line up across frames
+      fhNow = fh;
       const x = sLeft + (r.width - fw) / 2;
       const clip = `inset(0 0 ${Math.round(sec.clientHeight - sTop)}px 0)`;   // outside copy: only above the screen's top edge
       if (clip !== lastClip) box.style.clipPath = lastClip = clip;
-      const t = Math.max(0, (now - t0) / 1000) * SPEED;
       const newest = Math.floor(t), maxU = sBottom / fh + 1;
+      const firstK = everDragged ? -Infinity : 0;         // once she scrolls, the strip is filled both ways
       const size = fw + 'x' + fh, resized = size !== lastSize; lastSize = size;
       const keep = new Set();
-      for (let k = newest; k >= 0; k--) {
+      for (let k = newest; k >= firstK; k--) {
         const u = t - k;                                  // how many frame-heights this frame has risen
         if (u > maxU) break;
         keep.add(k);
