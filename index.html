@@ -112,7 +112,7 @@
   body.noscroll{overflow:hidden}
 
   /* red heart-pattern background (striped hearts, deep red tone) */
-  #photos .stage,#letter,#songs,#ending{background-color:#7d0a13;
+  #photos .stage,#letter,#songs,#ending,#camroll{background-color:#7d0a13;
     background-image:radial-gradient(ellipse at 50% 42%,rgba(255,70,90,.14) 0%,rgba(0,0,0,0) 45%,rgba(30,0,4,.55) 100%),
       url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='56'%3E%3Cdefs%3E%3Cpattern id='s' width='3' height='4' patternUnits='userSpaceOnUse'%3E%3Crect width='1.4' height='4' fill='%23000' fill-opacity='.2'/%3E%3C/pattern%3E%3C/defs%3E%3Crect width='64' height='56' fill='url(%23s)' opacity='.55'/%3E%3Cg fill='%23e0203a' fill-opacity='.62'%3E%3Cpath transform='translate(-0.2 -3.2) scale(1.35)' d='M12 21s-7.5-4.6-9.6-9.3C.9 8.3 3 4.5 6.6 4.5c2.1 0 3.6 1.2 4.4 2.5.8-1.3 2.3-2.5 4.4-2.5 3.6 0 5.7 3.8 4.2 7.2C19.5 16.4 12 21 12 21z'/%3E%3Cpath transform='translate(31.8 24.8) scale(1.35)' d='M12 21s-7.5-4.6-9.6-9.3C.9 8.3 3 4.5 6.6 4.5c2.1 0 3.6 1.2 4.4 2.5.8-1.3 2.3-2.5 4.4-2.5 3.6 0 5.7 3.8 4.2 7.2C19.5 16.4 12 21 12 21z'/%3E%3C/g%3E%3Cg fill='url(%23s)'%3E%3Cpath transform='translate(-0.2 -3.2) scale(1.35)' d='M12 21s-7.5-4.6-9.6-9.3C.9 8.3 3 4.5 6.6 4.5c2.1 0 3.6 1.2 4.4 2.5.8-1.3 2.3-2.5 4.4-2.5 3.6 0 5.7 3.8 4.2 7.2C19.5 16.4 12 21 12 21z'/%3E%3Cpath transform='translate(31.8 24.8) scale(1.35)' d='M12 21s-7.5-4.6-9.6-9.3C.9 8.3 3 4.5 6.6 4.5c2.1 0 3.6 1.2 4.4 2.5.8-1.3 2.3-2.5 4.4-2.5 3.6 0 5.7 3.8 4.2 7.2C19.5 16.4 12 21 12 21z'/%3E%3C/g%3E%3C/svg%3E");
     background-size:100% 100%,64px 56px}
@@ -191,16 +191,17 @@
   @keyframes spin{to{transform:rotate(360deg)}}
 
   /* ---------- 6. Ending ---------- */
-  #ending{position:relative;min-height:100vh;min-height:100svh;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:28px;padding:70px 16px 54px}
+  /* sized to fit a phone screen; extra room at the bottom for the browser bar that floats over the page */
+  #ending{position:relative;min-height:100vh;min-height:100svh;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:18px;padding:56px 16px calc(96px + env(safe-area-inset-bottom))}
   #ending > :not(.fh){position:relative;z-index:1}
   /* the journey: our picture travels along a winding dashed path to the masjid */
-  .journey{width:min(400px,100%);margin:auto 0}
+  .journey{width:clamp(200px,calc((100svh - 470px) * .79),min(400px,100%));margin:auto 0}   /* shrinks on short screens so the camera stays in view */
   .route{display:block;width:100%;height:auto;overflow:visible}
   .route .lbl{font:400 10px Cinzel,serif;letter-spacing:.25em;fill:rgba(255,255,255,.8)}
   .route .masjid{transform-box:fill-box;transform-origin:50% 100%;filter:drop-shadow(0 6px 8px rgba(0,0,0,.35))}
   .journey.arrived .masjid{animation:arrive 1.6s ease-in-out infinite}
   @keyframes arrive{0%,100%{transform:scale(1)}50%{transform:scale(1.08);filter:drop-shadow(0 0 14px rgba(255,220,140,.95))}}
-  .traveler{position:absolute;left:0;top:0;width:110px;will-change:transform;z-index:2}
+  .traveler{position:absolute;left:0;top:0;width:clamp(64px,30%,110px);will-change:transform;z-index:2}
   .traveler img{display:block;width:100%;height:auto;animation:hop .5s ease-in-out infinite alternate;animation-play-state:paused;
     filter:drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff) drop-shadow(0 8px 10px rgba(0,0,0,.35))}
   .journey.go:not(.arrived) .traveler img{animation-play-state:running}
@@ -256,8 +257,7 @@
   #flash.on{opacity:1;transition:opacity .14s ease-out}
 
   /* ---------- 6c. Camera roll: a film strip flows out of the camera screen ---------- */
-  #camroll{position:relative;height:100vh;height:100svh;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;
-    background:radial-gradient(ellipse at 50% 78%,#a3172a 0%,#6d0811 55%,#3d0308 100%)}
+  #camroll{position:relative;height:100vh;height:100svh;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
   #camroll h2{position:absolute;left:0;right:0;top:max(50px,6svh);z-index:5;margin:0;text-align:center;
     font:italic 700 clamp(34px,9vw,60px)/1.1 'Playfair Display',serif;text-shadow:0 2px 0 rgba(0,0,0,.25),0 8px 20px rgba(0,0,0,.45)}
   #camroll .sub{position:absolute;left:0;right:0;top:calc(max(50px,6svh) + clamp(46px,11vw,74px));z-index:5}
@@ -273,7 +273,7 @@
     color:rgba(255,255,255,.9);font:600 24px/1 'Dancing Script',cursive}
   .film .pic span small{font:500 9px/1 Cinzel,serif;letter-spacing:.22em;opacity:.8}
   .film img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}   /* keep faces in frame for tall photos */
-  .big-cam{position:absolute;left:50%;bottom:max(62px,9svh);z-index:2;width:min(290px,76vw);opacity:0;
+  .big-cam{position:absolute;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));z-index:2;width:min(290px,76vw);opacity:0;
     transform:translateX(-50%) translateY(50px) scale(.9);transition:transform 1.1s cubic-bezier(.2,1.3,.4,1),opacity .8s;filter:drop-shadow(0 22px 26px rgba(0,0,0,.5))}
   #camroll.on .big-cam{opacity:1;transform:translateX(-50%)}
   .big-cam > svg{display:block;width:100%;height:auto}
@@ -285,8 +285,16 @@
   .rec{position:absolute;left:6px;top:6px;z-index:2;display:flex;align-items:center;gap:4px;font:700 8px/1 'Courier New',monospace;letter-spacing:.12em;color:#fff;text-shadow:0 1px 2px #000}
   .rec::before{content:'';width:6px;height:6px;border-radius:50%;background:#ff3049;animation:recBlink 1s steps(2) infinite}
   @keyframes recBlink{50%{opacity:0}}
-  #camroll .tap{position:absolute;left:0;right:0;bottom:22px;z-index:5;opacity:0;transition:opacity 1s}
+  #camroll .tap{position:absolute;left:0;right:0;bottom:calc(54px + env(safe-area-inset-bottom));z-index:5;opacity:0;transition:opacity 1s}
   #camroll.ready .tap{opacity:1;animation:nudge 2s ease-in-out infinite}
+  /* love note from the camera: sits beside the film strip, just above the camera's top-right */
+  .love-bubble{position:absolute;z-index:4;right:10px;left:calc(50% + min(290px,76vw) * .25 + 8px);max-width:190px;margin-left:auto;
+    bottom:calc(92px + env(safe-area-inset-bottom) + min(290px,76vw) * .733 + 4px);
+    padding:10px 12px;border-radius:16px 16px 16px 4px;background:#fff;color:#a3122a;box-shadow:0 8px 20px rgba(0,0,0,.35);
+    font:600 clamp(14px,3.9vw,17px)/1.25 'Dancing Script',cursive;text-align:center;pointer-events:none;
+    opacity:0;transform:translateY(10px) scale(.5);transform-origin:0 100%;transition:opacity .5s 2.4s,transform .6s 2.4s cubic-bezier(.2,1.6,.4,1)}
+  .love-bubble::after{content:'';position:absolute;left:0;bottom:-9px;border-style:solid;border-width:10px 10px 0 0;border-color:#fff transparent transparent transparent}
+  #camroll.on .love-bubble{opacity:1;transform:none;animation:bob 2.6s 3.2s ease-in-out infinite}
   /* the last page eases in */
   #soon .file{opacity:0;transform:translateY(40px) rotate(-2deg);transition:opacity 1.2s,transform 1.2s cubic-bezier(.2,1,.3,1)}
   #soon.go .file{opacity:1;transform:none}
@@ -381,7 +389,7 @@
 
   <!-- 5. Songs -->
   <section id="songs">
-    <h2>Our Top Songs</h2>
+    <h2>Songs Dedicated to Us</h2>
     <div class="label">THE SOUNDTRACK OF US</div>
     <div class="row" id="songRow"></div>
   </section>
@@ -454,6 +462,7 @@
       </svg>
       <div class="screen" id="camScreen"><span>♡</span><div class="rec">REC</div></div>
     </div>
+    <div class="love-bubble">Thank you love for these memories, hope we can create many more sweet memories together 💕</div>
     <div class="label tap">SWIPE THE ROLL &middot; TAP TO CONTINUE</div>
   </section>
 
@@ -849,6 +858,9 @@
       if (t < 1) requestAnimationFrame(step);
       else {
         j.classList.add('arrived'); $('#continue').classList.add('go');      // the camera falls from the sky...
+        // if the camera would land below the bottom of her screen, glide down so it's in view (no need to scroll)
+        const end = $('#ending'), bottom = end.getBoundingClientRect().top + scrollY + end.offsetHeight - innerHeight;
+        if (bottom > scrollY + 4) smoothScrollTo(bottom);
         setTimeout(() => $('#bubble').classList.add('show'), 2300);           // ...lands, then asks to be tapped
       }
     })(t0);
