@@ -233,6 +233,63 @@
   @keyframes rise{to{transform:translateY(calc(-100vh - 80px))}}
   @keyframes sway{from{transform:translateX(-14px) rotate(-10deg)}to{transform:translateX(14px) rotate(10deg)}}
   #ending .big-script{position:relative;top:auto;transform:none}
+
+  /* ---------- 6b. Camera drops at the masjid ---------- */
+  .cam-wrap{position:relative;display:flex;justify-content:center;margin-top:34px}
+  .cam-drop{position:relative;width:96px;height:84px;margin-top:6px;padding:0;border:0;background:none;cursor:pointer;
+    opacity:0;transform:translateY(-75vh) rotate(-24deg)}
+  .continue.go .cam-drop{opacity:1;animation:camFall 1.1s .5s cubic-bezier(.55,0,1,.45) both,camLand .55s 1.6s ease-out,camWiggle 2.6s 3.2s ease-in-out infinite}
+  @keyframes camFall{0%{transform:translateY(-75vh) rotate(-24deg)}100%{transform:translateY(0) rotate(0)}}
+  @keyframes camLand{0%{transform:scale(1.18,.8)}45%{transform:translateY(-14px) scale(.94,1.06)}75%{transform:translateY(0) scale(1.04,.96)}100%{transform:none}}
+  @keyframes camWiggle{0%,72%,100%{transform:rotate(0)}78%{transform:rotate(-9deg)}84%{transform:rotate(8deg)}90%{transform:rotate(-5deg)}96%{transform:rotate(3deg)}}
+  .cam-drop svg{display:block;width:100%;height:100%;filter:drop-shadow(0 10px 12px rgba(0,0,0,.4))}
+  .cam-drop.snap svg{animation:snap .35s ease-out}
+  @keyframes snap{40%{transform:scale(.88)}100%{transform:none}}
+  .bubble{position:absolute;bottom:42%;left:calc(50% + 50px);width:max-content;max-width:calc(50vw - 64px);padding:11px 16px;border-radius:18px 18px 18px 4px;
+    background:#fff;color:#a3122a;font:600 17px/1.2 'Dancing Script',cursive;box-shadow:0 8px 20px rgba(0,0,0,.3);pointer-events:none;
+    opacity:0;transform:translateY(10px) scale(.5);transform-origin:0 100%;transition:opacity .4s,transform .55s cubic-bezier(.2,1.6,.4,1)}
+  .bubble::after{content:'';position:absolute;left:0;bottom:-9px;border-style:solid;border-width:10px 10px 0 0;border-color:#fff transparent transparent transparent}
+  .bubble.show{opacity:1;transform:none;animation:bob 2.4s 1s ease-in-out infinite}
+  @keyframes bob{0%,100%{translate:0 0}50%{translate:0 -5px}}
+  /* shutter flash between the journey and the camera roll */
+  #flash{position:fixed;inset:0;z-index:80;background:#fff;opacity:0;pointer-events:none;transition:opacity 1s ease}
+  #flash.on{opacity:1;transition:opacity .14s ease-out}
+
+  /* ---------- 6c. Camera roll: a film strip flows out of the camera screen ---------- */
+  #camroll{position:relative;height:100vh;height:100svh;overflow:hidden;
+    background:radial-gradient(ellipse at 50% 78%,#a3172a 0%,#6d0811 55%,#3d0308 100%)}
+  #camroll h2{position:absolute;left:0;right:0;top:max(50px,6svh);z-index:5;margin:0;text-align:center;
+    font:italic 700 clamp(34px,9vw,60px)/1.1 'Playfair Display',serif;text-shadow:0 2px 0 rgba(0,0,0,.25),0 8px 20px rgba(0,0,0,.45)}
+  #camroll .sub{position:absolute;left:0;right:0;top:calc(max(50px,6svh) + clamp(46px,11vw,74px));z-index:5}
+  .roll{position:absolute;inset:0;z-index:3;pointer-events:none;filter:drop-shadow(0 10px 22px rgba(0,0,0,.45));
+    -webkit-mask-image:linear-gradient(to bottom,transparent 0,transparent 105px,#000 210px);mask-image:linear-gradient(to bottom,transparent 0,transparent 105px,#000 210px)}   /* fades out under the title */
+  .film{position:absolute;left:0;top:0;will-change:transform;padding:7px 19px;background:#1c1414}
+  /* sprocket holes down both edges of the film */
+  .film::before,.film::after{content:'';position:absolute;top:0;bottom:0;width:8px;
+    background:repeating-linear-gradient(to bottom,transparent 0 4px,#f3e6d8 4px 11px,transparent 11px 15px)}
+  .film::before{left:6px} .film::after{right:6px}
+  .film .pic{position:relative;width:100%;height:100%;overflow:hidden;border-radius:1px;background:linear-gradient(135deg,#c86a7a,#6a2a3a)}
+  .film .pic span{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+    color:rgba(255,255,255,.9);font:600 24px/1 'Dancing Script',cursive}
+  .film .pic span small{font:500 9px/1 Cinzel,serif;letter-spacing:.22em;opacity:.8}
+  .film img,.screen img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .big-cam{position:absolute;left:50%;bottom:max(62px,9svh);z-index:2;width:min(290px,76vw);opacity:0;
+    transform:translateX(-50%) translateY(50px) scale(.9);transition:transform 1.1s cubic-bezier(.2,1.3,.4,1),opacity .8s;filter:drop-shadow(0 22px 26px rgba(0,0,0,.5))}
+  #camroll.on .big-cam{opacity:1;transform:translateX(-50%)}
+  .big-cam > svg{display:block;width:100%;height:auto}
+  .screen{position:absolute;left:11.33%;top:25.45%;width:57.33%;height:58.18%;overflow:hidden;border-radius:6px;background:linear-gradient(135deg,#c86a7a,#6a2a3a)}
+  .screen::after{content:'';position:absolute;inset:0;background:linear-gradient(130deg,rgba(255,255,255,.3),transparent 42%)}
+  .screen span{position:absolute;inset:0;display:grid;place-items:center;color:rgba(255,255,255,.85);font:600 22px/1 'Dancing Script',cursive}
+  .screen-roll{position:absolute;inset:0}
+  .screen::after{z-index:1}
+  .rec{position:absolute;left:6px;top:6px;z-index:2;display:flex;align-items:center;gap:4px;font:700 8px/1 'Courier New',monospace;letter-spacing:.12em;color:#fff;text-shadow:0 1px 2px #000}
+  .rec::before{content:'';width:6px;height:6px;border-radius:50%;background:#ff3049;animation:recBlink 1s steps(2) infinite}
+  @keyframes recBlink{50%{opacity:0}}
+  #camroll .tap{position:absolute;left:0;right:0;bottom:22px;z-index:5;opacity:0;transition:opacity 1s}
+  #camroll.ready .tap{opacity:1;animation:nudge 2s ease-in-out infinite}
+  /* the last page eases in */
+  #soon .file{opacity:0;transform:translateY(40px) rotate(-2deg);transition:opacity 1.2s,transform 1.2s cubic-bezier(.2,1,.3,1)}
+  #soon.go .file{opacity:1;transform:none}
 </style>
 </head>
 <body class="locked">
@@ -293,6 +350,8 @@
 <button class="music-btn" id="musicBtn" aria-label="Play / pause music">
   <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 18.5a3 3 0 1 1-2-2.83V5.5l12-2.5v12a3 3 0 1 1-2-2.83V6.47L9 8.1z"/></svg>
 </button>
+
+<div id="flash"></div>
 
 <main id="main" class="hidden">
   <!-- 3. Photos (sticky while roses clear) -->
@@ -355,12 +414,51 @@
     </div>
     <div class="continue" id="continue">
       <div class="script">the journey continues...</div>
-      <button class="next-btn" id="nextBtn">NEXT PAGE &#8595;</button>
+      <div class="cam-wrap">
+        <div class="bubble" id="bubble">Tap the camera, sayang 📸</div>
+        <button class="cam-drop" id="camDrop" aria-label="Open our camera roll">
+          <svg viewBox="0 0 96 84" aria-hidden="true">
+            <rect x="14" y="12" width="22" height="12" rx="3" fill="#c2394f"/>
+            <rect x="66" y="10" width="14" height="8" rx="2" fill="#e8c56a"/>
+            <rect x="4" y="18" width="88" height="62" rx="12" fill="#f7d0d6"/>
+            <rect x="4" y="34" width="88" height="30" fill="#e2526a"/>
+            <circle cx="48" cy="49" r="24" fill="#fff4f0"/>
+            <circle cx="48" cy="49" r="19" fill="#3a1418"/>
+            <circle cx="48" cy="49" r="12" fill="#5b2a33"/>
+            <path d="M48 56s-5-3-6.4-6.2c-.9-2 .3-4.2 2.4-4.2 1.3 0 2.2.8 2.7 1.5.5-.7 1.4-1.5 2.7-1.5 2.1 0 3.3 2.2 2.4 4.2C53 53 48 56 48 56z" fill="#ff8fa3"/>
+            <circle cx="41" cy="42" r="3.5" fill="#fff" opacity=".7"/>
+            <rect x="72" y="24" width="12" height="7" rx="2" fill="#fff" opacity=".85"/>
+          </svg>
+        </button>
+      </div>
     </div>
   </section>
 
+  <!-- 6c. Camera roll (opens when she taps the camera) -->
+  <section id="camroll" class="hidden">
+    <h2>Our Camera Roll</h2>
+    <div class="label sub">CAPTURED WITH LOVE</div>
+    <div class="roll" id="roll"></div>
+    <div class="big-cam" id="bigCam">
+      <svg viewBox="0 0 300 220" aria-hidden="true">
+        <rect x="26" y="8" width="58" height="22" rx="6" fill="#c2394f"/>
+        <rect x="214" y="12" width="44" height="16" rx="5" fill="#e8c56a"/>
+        <rect x="6" y="22" width="288" height="192" rx="26" fill="#f7d0d6"/>
+        <rect x="6" y="22" width="288" height="192" rx="26" fill="none" stroke="#e7aab5" stroke-width="3"/>
+        <rect x="28" y="50" width="184" height="140" rx="12" fill="#2a1317"/>
+        <circle cx="254" cy="80" r="17" fill="#e2526a"/><circle cx="254" cy="80" r="7" fill="#f7d0d6"/>
+        <rect x="236" y="118" width="36" height="10" rx="5" fill="#e7aab5"/>
+        <rect x="236" y="138" width="36" height="10" rx="5" fill="#e7aab5"/>
+        <circle cx="254" cy="174" r="11" fill="#e7aab5"/>
+        <path d="M254 179s-4-2.4-5-4.9c-.7-1.6.2-3.3 1.9-3.3 1 0 1.7.6 2.1 1.2.4-.6 1.1-1.2 2.1-1.2 1.7 0 2.6 1.7 1.9 3.3C258 176.6 254 179 254 179z" fill="#e2526a"/>
+      </svg>
+      <div class="screen" id="camScreen"><span>♡</span><div class="rec">REC</div></div>
+    </div>
+    <div class="label tap">TAP TO CONTINUE</div>
+  </section>
+
   <!-- 7. Next chapter, locked -->
-  <section id="soon">
+  <section id="soon" class="hidden">
     <div class="file">
       <div class="clip"></div>
       <div class="meta"><span>FILE NO. N&amp;F-0107</span><span>CLASSIFIED</span></div>
@@ -384,6 +482,7 @@
   // Photos and the letter are encrypted with the passcode (PBKDF2-SHA256 -> AES-256-CBC + HMAC-SHA256).
   const SALT = '4gPzTA12gGgyPn/fY0OPcQ==', ITER = 310000;
   const PHOTO_COUNT = 15;            // photos/1.enc ... photos/15.enc
+  const ROLL_COUNT = 12;             // camera roll: roll/1.enc ... roll/12.enc (a missing one shows a numbered placeholder)
   const SONGS = [                    // Spotify track IDs
     '6Qyc6fS4DsZjB2mRW9DsQs', // Iris – The Goo Goo Dolls
     '4llK75pXNWZz6KAho2Gp16', // She Will Be Loved – Maroon 5
@@ -493,7 +592,7 @@
   const cs = crypto.subtle;
   const fetchBytes = url => fetch(url).then(r => { if (!r.ok) throw new Error(url); return r.arrayBuffer(); }).then(b => new Uint8Array(b));
   const secretBlob = fetchBytes('photos/secret.enc');
-  let keys = null, secret = null, photoUrls = [];
+  let keys = null, secret = null, photoUrls = [], rollUrls = [];
 
   async function deriveKeys(code) {
     const base = await cs.importKey('raw', new TextEncoder().encode(code), 'PBKDF2', false, ['deriveBits']);
@@ -517,6 +616,9 @@
     keys = k; secret = JSON.parse(new TextDecoder().decode(plain));
     photoUrls = Array.from({length: PHOTO_COUNT}, (_, i) =>
       fetchBytes(`photos/${i + 1}.enc`).then(b => open(b, keys))
+        .then(p => p && URL.createObjectURL(new Blob([p], {type: 'image/jpeg'}))).catch(() => null));
+    rollUrls = Array.from({length: ROLL_COUNT}, (_, i) =>
+      fetchBytes(`roll/${i + 1}.enc`).then(b => open(b, keys))
         .then(p => p && URL.createObjectURL(new Blob([p], {type: 'image/jpeg'}))).catch(() => null));
     return true;
   }
@@ -682,7 +784,7 @@
   }
 
   /* ===== Tap anywhere to glide to the next page (scrolling still works too) ===== */
-  const PAGES = ['#photos', '#letter', '#songs', '#ending', '#soon'];
+  const PAGES = ['#photos', '#letter', '#songs', '#ending', '#camroll', '#soon'];   // #camroll and #soon stay hidden until she taps the camera
   let scrollAnim = 0;
   function smoothScrollTo(y) {
     cancelAnimationFrame(scrollAnim);
@@ -715,6 +817,7 @@
     const b = document.body.classList;
     if (b.contains('locked') || b.contains('noscroll')) return;
     if (e.target.closest('a,button,input,textarea,select,.song,#musicBtn')) return;
+    if (e.target.closest('#camroll') && !$('#camroll').classList.contains('ready')) return;   // let the roll play a little first
     const y = nextStop();
     if (y == null) return;
     const h = document.createElement('div');
@@ -744,8 +847,92 @@
       const t = Math.min(1, (now - t0) / JOURNEY_MS);
       placeTraveler(ease(t));
       if (t < 1) requestAnimationFrame(step);
-      else { j.classList.add('arrived'); $('#continue').classList.add('go'); }
+      else {
+        j.classList.add('arrived'); $('#continue').classList.add('go');      // the camera falls from the sky...
+        setTimeout(() => $('#bubble').classList.add('show'), 2300);           // ...lands, then asks to be tapped
+      }
     })(t0);
+  }
+
+  /* ===== Camera: tap -> shutter flash -> camera roll -> last page ===== */
+  const shutter = () => { tone(1800, 0, .03, 'square', .06); tone(700, .05, .05, 'square', .06); tone(1300, .12, .03, 'square', .04); };
+  let camOpened = false;
+  function openCamera() {
+    if (camOpened) return;
+    camOpened = true;
+    $('#camDrop').classList.add('snap'); $('#bubble').classList.remove('show');
+    shutter();
+    const flash = $('#flash');
+    setTimeout(() => flash.classList.add('on'), 120);
+    setTimeout(() => {                                    // behind the white: open the next pages and jump there
+      cancelAnimationFrame(scrollAnim);
+      $('#camroll').classList.remove('hidden'); $('#soon').classList.remove('hidden');
+      scrollTo(0, $('#camroll').getBoundingClientRect().top + scrollY);
+      startRoll();
+      flash.classList.remove('on');                       // white fades away slowly
+    }, 420);
+  }
+
+  // Film strip: each frame flows up out of the camera screen, growing as it leaves and swaying like a ribbon.
+  let rollRaf = 0, rollVisible = true;
+  function startRoll() {
+    const sec = $('#camroll'), box = $('#roll'), screen = $('#camScreen');
+    const SPEED = .5;                                     // frames per second (higher = faster roll)
+    const frames = new Map();
+    const pics = Array.from({length: ROLL_COUNT}, (_, i) => rollUrls[i] || Promise.resolve(null));
+    requestAnimationFrame(() => sec.classList.add('on'));
+    setTimeout(() => sec.classList.add('ready'), 6000);
+    const t0 = performance.now() + 900;                   // wait for the camera to rise first
+
+    // The film runs THROUGH the camera screen: it enters at the bottom of the screen, moves up inside it,
+    // and carries on out of the screen's top edge. Each frame has two copies that move together —
+    // one inside the screen (clipped by the screen) and one outside (shown only above the screen).
+    const inner = document.createElement('div');
+    inner.className = 'screen-roll';
+    screen.insertBefore(inner, screen.querySelector('.rec'));
+    function makeFilm(n, parent) {
+      const f = document.createElement('div');
+      f.className = 'film';
+      f.innerHTML = `<div class="pic"><span>♡<small>PHOTO ${n + 1}</small></span></div>`;
+      pics[n].then(url => { if (url) f.firstChild.appendChild(Object.assign(new Image(), {src: url, alt: '', decoding: 'async'})); });
+      parent.appendChild(f);
+      return f;
+    }
+    function makeFrame(k) {
+      const n = ((k % ROLL_COUNT) + ROLL_COUNT) % ROLL_COUNT;
+      return [makeFilm(n, box), makeFilm(n, inner)];
+    }
+    let lastClip = '', lastSize = '';
+    function step(now) {
+      rollRaf = requestAnimationFrame(step);
+      if (!rollVisible) return;
+      const r = screen.getBoundingClientRect(), s0 = sec.getBoundingClientRect();
+      const sLeft = r.left - s0.left, sTop = r.top - s0.top, sBottom = sTop + r.height;
+      const fw = Math.round(r.width * .84);                                // a little narrower than the screen
+      const fh = Math.max(15, Math.round(fw * .78 / 15) * 15);   // a multiple of the 15px sprocket spacing, so the holes line up across frames
+      const x = sLeft + (r.width - fw) / 2;
+      const clip = `inset(0 0 ${Math.round(sec.clientHeight - sTop)}px 0)`;   // outside copy: only above the screen's top edge
+      if (clip !== lastClip) box.style.clipPath = lastClip = clip;
+      const t = Math.max(0, (now - t0) / 1000) * SPEED;
+      const newest = Math.floor(t), maxU = sBottom / fh + 1;
+      const size = fw + 'x' + fh, resized = size !== lastSize; lastSize = size;
+      const keep = new Set();
+      for (let k = newest; k >= 0; k--) {
+        const u = t - k;                                  // how many frame-heights this frame has risen
+        if (u > maxU) break;
+        keep.add(k);
+        const isNew = !frames.has(k), pair = isNew ? frames.set(k, makeFrame(k)).get(k) : frames.get(k);
+        const y = sBottom - u * fh;                       // frame top: starts at the bottom of the screen
+        pair.forEach((f, i) => {
+          if (isNew || resized) { f.style.width = fw + 'px'; f.style.height = fh + 'px'; }
+          f.style.transform = i === 0 ? `translate3d(${x.toFixed(1)}px,${y.toFixed(2)}px,0)`
+                                      : `translate3d(${(x - sLeft).toFixed(1)}px,${(y - sTop).toFixed(2)}px,0)`;
+        });
+      }
+      for (const [k, pair] of frames) if (!keep.has(k)) { pair.forEach(f => f.remove()); frames.delete(k); }
+    }
+    new IntersectionObserver(es => { rollVisible = es[0].isIntersecting; }).observe(sec);
+    rollRaf = requestAnimationFrame(step);
   }
 
   /* ===== 3–6. Content ===== */
@@ -823,7 +1010,7 @@
     fetchBytes('photos/couple.enc').then(b => open(b, keys)).then(p => {
       if (p) $('#traveler').appendChild(Object.assign(new Image(), {src: URL.createObjectURL(new Blob([p], {type: 'image/png'})), alt: 'us', decoding: 'async'}));
     }).catch(() => {});
-    $('#nextBtn').addEventListener('click', () => smoothScrollTo($('#soon').getBoundingClientRect().top + scrollY));
+    $('#camDrop').addEventListener('click', openCamera);
     placeTraveler(0);
     addEventListener('resize', () => placeTraveler(journeyP));
     // countdown to 1 July 2027
@@ -844,7 +1031,7 @@
       } else el.classList.add('go');
       io.unobserve(el);
     }), {threshold: .5});
-    io.observe($('#letterText')); io.observe($('#t2')); io.observe($('#journey'));
+    io.observe($('#letterText')); io.observe($('#t2')); io.observe($('#journey')); io.observe($('#soon'));
   }
 
 })();
