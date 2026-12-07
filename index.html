@@ -192,10 +192,11 @@
 
   /* ---------- 6. Ending ---------- */
   /* sized to fit a phone screen; extra room at the bottom for the browser bar that floats over the page */
-  #ending{position:relative;min-height:100vh;min-height:100svh;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:18px;padding:56px 16px calc(96px + env(safe-area-inset-bottom))}
+  #ending{position:relative;min-height:100vh;min-height:100svh;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:12px;padding:40px 16px calc(44px + env(safe-area-inset-bottom))}
   #ending > :not(.fh){position:relative;z-index:1}
   /* the journey: our picture travels along a winding dashed path to the masjid */
-  .journey{width:clamp(200px,calc((100svh - 470px) * .79),min(400px,100%));margin:auto 0}   /* shrinks on short screens so the camera stays in view */
+  /* as big as the screen allows: screen height minus the title, the camera block and the padding (about 372px) */
+  .journey{width:clamp(200px,calc((100svh - 372px - env(safe-area-inset-bottom)) * .78),min(400px,100%));margin:auto 0}
   .route{display:block;width:100%;height:auto;overflow:visible}
   .route .lbl{font:400 10px Cinzel,serif;letter-spacing:.25em;fill:rgba(255,255,255,.8)}
   .route .masjid{transform-box:fill-box;transform-origin:50% 100%;filter:drop-shadow(0 6px 8px rgba(0,0,0,.35))}
@@ -389,7 +390,7 @@
 
   <!-- 5. Songs -->
   <section id="songs">
-    <h2>Songs Dedicated to Us</h2>
+    <h2>Songs Dedicated to US</h2>
     <div class="label">THE SOUNDTRACK OF US</div>
     <div class="row" id="songRow"></div>
   </section>
@@ -955,7 +956,7 @@
       const fh = Math.max(15, Math.round(fw * .78 / 15) * 15);   // a multiple of the 15px sprocket spacing, so the holes line up across frames
       fhNow = fh;
       const x = sLeft + (r.width - fw) / 2;
-      const clip = `inset(0 0 ${Math.round(sec.clientHeight - sTop)}px 0)`;   // outside copy: only above the screen's top edge
+      const clip = `inset(0 0 ${Math.round(sec.clientHeight - sTop - 4)}px 0)`;   // outside copy: above the screen top, overlapping it by 4px so no seam line shows
       if (clip !== lastClip) box.style.clipPath = lastClip = clip;
       const newest = Math.floor(t), maxU = sBottom / fh + 1;
       const firstK = everDragged ? -Infinity : 0;         // once she scrolls, the strip is filled both ways
