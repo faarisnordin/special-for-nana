@@ -171,16 +171,66 @@
   .sign.go{opacity:1}
 
   /* ---------- 5. Songs ---------- */
-  #songs{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:80px 0}
-  #songs h2{margin:0;text-align:center;font:italic 700 clamp(40px,10vw,72px)/1.1 'Playfair Display',serif;
+  /* a playlist page: spinning vinyl, a little player card, music-note staves that sway */
+  #songs{position:relative;min-height:100vh;min-height:100svh;overflow:hidden;overflow:clip;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:clamp(10px,2.2svh,20px);padding:44px 16px calc(40px + env(safe-area-inset-bottom))}
+  #songs > *{position:relative;z-index:1}
+  #songs h2{margin:0;text-align:center;font:italic 700 clamp(36px,9.5vw,68px)/1.1 'Playfair Display',serif;
     text-shadow:0 2px 0 rgba(0,0,0,.25),0 8px 20px rgba(0,0,0,.35)}
-  #songs .label{margin:10px 0 36px}
-  .row{display:flex;align-items:flex-start;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 16px 30px;scrollbar-width:none}
-  .row::-webkit-scrollbar{display:none}
-  .song{flex:0 0 min(320px,82vw);scroll-snap-align:center;padding:10px;border-radius:22px;
-    background:rgba(255,255,255,.06);border:1.5px solid rgba(255,120,130,.35);box-shadow:0 12px 28px rgba(0,0,0,.35)}
-  .song:nth-child(even){margin-top:46px}
-  .song iframe{display:block;width:100%;height:152px;border:0;border-radius:12px}
+  #songs .sub-script{margin:-6px 0 0;text-align:center;font:400 clamp(22px,6vw,32px)/1 'Great Vibes',cursive;color:#ffd5dc;text-shadow:0 2px 10px rgba(0,0,0,.4)}
+  /* music staves (5 lines + notes) in the corners */
+  #songs .staff{position:absolute;z-index:0;width:min(250px,62vw);color:#ffd5dc;opacity:.55;pointer-events:none;animation:staffSway 6s ease-in-out infinite alternate}
+  #songs .staff.s1{right:-28px;top:13%}
+  #songs .staff.s2{left:-30px;bottom:16%;transform:scaleX(-1);animation-name:staffSway2;animation-duration:7s}
+  @keyframes staffSway{from{transform:translateY(0) rotate(-3deg)}to{transform:translateY(-10px) rotate(3deg)}}
+  @keyframes staffSway2{from{transform:scaleX(-1) translateY(0) rotate(-3deg)}to{transform:scaleX(-1) translateY(10px) rotate(4deg)}}
+  #songs .staff .note{transform-box:fill-box;transform-origin:50% 100%;animation:noteBob 1.6s ease-in-out infinite alternate}
+  #songs.playing .staff .note{animation-duration:.55s}
+  #songs.playing .staff{opacity:.8}
+  @keyframes noteBob{from{transform:translateY(0) rotate(-6deg)}to{transform:translateY(-6px) rotate(6deg)}}
+  /* the record */
+  .deck{position:relative;width:min(270px,68vw,34svh);aspect-ratio:1;margin:4px 0}
+  .disc{position:absolute;inset:0;border-radius:50%;cursor:pointer;
+    background:repeating-radial-gradient(circle at 50% 50%,#121012 0 2px,#1d191c 2px 4px);
+    box-shadow:0 18px 40px rgba(0,0,0,.55),inset 0 0 0 3px #0b0a0b;animation:spin 3.6s linear infinite;animation-play-state:paused}
+  #songs.playing .disc{animation-play-state:running}
+  .disc::before{content:'';position:absolute;inset:0;border-radius:50%;      /* light sheen on the vinyl */
+    background:conic-gradient(from 20deg,transparent 0 12%,rgba(255,255,255,.13) 17%,transparent 24% 52%,rgba(255,255,255,.1) 58%,transparent 64%)}
+  .disc .lbl{position:absolute;inset:31%;border-radius:50%;overflow:hidden;display:grid;place-items:center;
+    background:radial-gradient(circle at 35% 30%,#ff9bb0,#e2526a 70%);box-shadow:0 0 0 5px #0b0a0b}
+  .disc .lbl img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .disc .lbl svg{width:34%;height:34%;color:#fff3f5}
+  .disc .lbl::after{content:'';position:relative;z-index:1;width:9%;height:9%;border-radius:50%;background:#fbe3e6;box-shadow:0 0 0 2px rgba(0,0,0,.35)}
+  .disc .lbl > *{grid-area:1/1}
+  .arm{position:absolute;right:-6%;top:-4%;width:30%;height:66%;transform-origin:78% 9%;transform:rotate(-26deg);
+    transition:transform .9s cubic-bezier(.3,1.2,.4,1);pointer-events:none;filter:drop-shadow(0 6px 6px rgba(0,0,0,.4))}
+  #songs.playing .arm{transform:rotate(0)}
+  .flynote{position:absolute;z-index:2;pointer-events:none;color:#ffd5dc;font:22px/1 Georgia,serif;text-shadow:0 2px 6px rgba(0,0,0,.4);animation:flyNote 2.6s ease-out forwards}
+  @keyframes flyNote{0%{transform:translate(0,0) scale(.6);opacity:0}15%{opacity:1}100%{transform:translate(var(--dx),-130px) rotate(var(--r)) scale(1.1);opacity:0}}
+  /* the player card */
+  .player{position:relative;width:min(360px,100%);padding:10px 10px 12px;border-radius:22px;background:#ffe3e8;color:#8a1c2b;box-shadow:0 14px 32px rgba(0,0,0,.4)}
+  /* if the phone won't let our button start Spotify, point at Spotify's own play button */
+  .player .hint{position:absolute;right:8px;bottom:calc(100% - 4px);z-index:3;padding:7px 12px;border-radius:14px 14px 4px 14px;background:#fff;color:#a3122a;
+    font:600 15px/1.2 'Dancing Script',cursive;box-shadow:0 6px 16px rgba(0,0,0,.35);pointer-events:none;opacity:0;transform:translateY(8px) scale(.8);transform-origin:100% 100%;transition:opacity .35s,transform .45s cubic-bezier(.2,1.6,.4,1)}
+  .player.nudge .hint{opacity:1;transform:none}
+  .player.nudge .embed{box-shadow:0 0 0 3px #fff,0 0 0 6px #d0142c;animation:embedPulse 1.2s ease-in-out infinite}
+  @keyframes embedPulse{50%{box-shadow:0 0 0 3px #fff,0 0 0 9px rgba(208,20,44,.45)}}
+  .player .embed{height:80px;border-radius:12px;overflow:hidden;background:#f3c7cf}
+  .player .embed iframe{display:block;width:100%;height:80px;border:0}
+  .ptrack{display:flex;justify-content:space-between;margin:10px 4px 6px;font:600 10px/1 Cinzel,serif;letter-spacing:.14em;color:#b0485a}
+  .pbar{height:4px;margin:0 4px;border-radius:4px;background:rgba(176,23,47,.18);overflow:hidden}
+  .pbar i{display:block;height:100%;width:0;border-radius:4px;background:#d0142c}
+  .pctl{display:flex;align-items:center;justify-content:center;gap:26px;margin-top:10px}
+  .pctl button{display:grid;place-items:center;border:0;padding:0;cursor:pointer;background:none;color:#a3122a}
+  .pctl .pp{width:56px;height:56px;border-radius:50%;background:#d0142c;color:#fff;box-shadow:0 6px 14px rgba(208,20,44,.4)}
+  .pctl .sk{width:40px;height:40px;border-radius:50%}
+  .pctl .sk:active,.pctl .pp:active{transform:scale(.92)}
+  .pctl svg{width:22px;height:22px}
+  .pctl .pp svg{width:26px;height:26px}
+  .pctl .pp .ic-pause{display:none}
+  #songs.playing .pctl .pp .ic-play{display:none}
+  #songs.playing .pctl .pp .ic-pause{display:block}
+  #songs .label.bottom{margin-top:2px}
 
   /* background music button (all pages) */
   .music-btn{position:fixed;top:14px;right:14px;z-index:60;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.7);
@@ -390,9 +440,53 @@
 
   <!-- 5. Songs -->
   <section id="songs">
+    <svg class="staff s1" viewBox="0 0 260 160" aria-hidden="true">
+      <g fill="none" stroke="currentColor" stroke-width="1.4"><path d="M0 120C70 118 120 70 260 20"/><path d="M0 128C70 126 122 78 260 28"/><path d="M0 136C72 134 124 86 260 36"/><path d="M0 144C72 142 126 94 260 44"/><path d="M0 152C74 150 128 102 260 52"/></g>
+      <g fill="currentColor">
+        <g class="note"><ellipse cx="60" cy="128" rx="7" ry="5" transform="rotate(-20 60 128)"/><rect x="65" y="96" width="2" height="31"/></g>
+        <g class="note" style="animation-delay:-.4s"><ellipse cx="110" cy="104" rx="7" ry="5" transform="rotate(-20 110 104)"/><rect x="115" y="70" width="2" height="33"/><path d="M117 70c8 4 12 10 10 20 4-12-2-18-10-22z"/></g>
+        <g class="note" style="animation-delay:-.8s"><ellipse cx="158" cy="80" rx="7" ry="5" transform="rotate(-20 158 80)"/><ellipse cx="190" cy="62" rx="7" ry="5" transform="rotate(-20 190 62)"/><rect x="163" y="46" width="2" height="33"/><rect x="195" y="28" width="2" height="33"/><path d="M163 46l34-18v5l-34 18z"/></g>
+        <g class="note" style="animation-delay:-1.2s"><ellipse cx="230" cy="40" rx="7" ry="5" transform="rotate(-20 230 40)"/><rect x="235" y="8" width="2" height="31"/></g>
+      </g>
+    </svg>
+    <svg class="staff s2" viewBox="0 0 260 160" aria-hidden="true">
+      <g fill="none" stroke="currentColor" stroke-width="1.4"><path d="M0 120C70 118 120 70 260 20"/><path d="M0 128C70 126 122 78 260 28"/><path d="M0 136C72 134 124 86 260 36"/><path d="M0 144C72 142 126 94 260 44"/><path d="M0 152C74 150 128 102 260 52"/></g>
+      <g fill="currentColor">
+        <g class="note" style="animation-delay:-.6s"><ellipse cx="70" cy="126" rx="7" ry="5" transform="rotate(-20 70 126)"/><rect x="75" y="92" width="2" height="33"/><path d="M77 92c8 4 12 10 10 20 4-12-2-18-10-22z"/></g>
+        <g class="note" style="animation-delay:-1s"><ellipse cx="130" cy="96" rx="7" ry="5" transform="rotate(-20 130 96)"/><ellipse cx="162" cy="76" rx="7" ry="5" transform="rotate(-20 162 76)"/><rect x="135" y="62" width="2" height="33"/><rect x="167" y="42" width="2" height="33"/><path d="M135 62l34-20v5l-34 20z"/></g>
+        <g class="note" style="animation-delay:-.2s"><ellipse cx="214" cy="50" rx="7" ry="5" transform="rotate(-20 214 50)"/><rect x="219" y="18" width="2" height="31"/></g>
+      </g>
+    </svg>
+
     <h2>Songs Dedicated to US</h2>
-    <div class="label">THE SOUNDTRACK OF US</div>
-    <div class="row" id="songRow"></div>
+    <p class="sub-script">songs that somehow sound like us</p>
+
+    <div class="deck" id="deck">
+      <div class="disc" id="disc" role="button" aria-label="Play or pause">
+        <div class="lbl" id="discLabel"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.3 3 4.5 6.6 4.5c2.1 0 3.6 1.2 4.4 2.5.8-1.3 2.3-2.5 4.4-2.5 3.6 0 5.7 3.8 4.2 7.2C19.5 16.4 12 21 12 21z"/></svg></div>
+      </div>
+      <svg class="arm" viewBox="0 0 60 130" aria-hidden="true">
+        <circle cx="47" cy="12" r="10" fill="#e9c46a"/><circle cx="47" cy="12" r="4" fill="#7a5a1c"/>
+        <path d="M47 14 L40 92 L22 112" fill="none" stroke="#f3e6d8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="10" y="106" width="20" height="13" rx="3" transform="rotate(38 20 112)" fill="#e2526a"/>
+      </svg>
+    </div>
+
+    <div class="player" id="player">
+      <div class="hint">tap ▶ on the song to start it ♡</div>
+      <div class="embed" id="songEmbed"></div>
+      <div class="ptrack"><span id="pNum">SONG 1 OF 4</span><span id="pTime">0:00 / 0:00</span></div>
+      <div class="pbar"><i id="pBar"></i></div>
+      <div class="pctl">
+        <button class="sk" id="pPrev" aria-label="Previous song"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
+        <button class="pp" id="pPlay" aria-label="Play or pause">
+          <svg class="ic-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+          <svg class="ic-pause" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+        </button>
+        <button class="sk" id="pNext" aria-label="Next song"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button>
+      </div>
+    </div>
+    <div class="label bottom">THE SOUNDTRACK OF US</div>
   </section>
 
   <!-- 6. Ending -->
@@ -535,37 +629,101 @@
     };
   })();
 
-  /* Spotify songs: playing one pauses the background music and any other song */
-  let spotifyAPI = null;
-  const songCtrls = [];
-  window.onSpotifyIframeApiReady = api => { spotifyAPI = api; if ($('#songRow').children.length) mountSongs(); };
+  /* ===== Playlist page: one Spotify player driven by the record and the play / pause / next / previous buttons ===== */
+  let spotifyAPI = null, songCtrl = null, songIdx = 0, songPlaying = false, songWanted = false, resumeTimer = 0, songPos = 0, songDur = 0;
+  window.onSpotifyIframeApiReady = api => { spotifyAPI = api; if (document.body.classList.contains('built')) mountPlayer(); };
   { const s = document.createElement('script'); s.src = 'https://open.spotify.com/embed/iframe-api/v1'; s.async = true; document.head.appendChild(s); }
-  let resumeTimer = 0;
-  function mountSongs() {
-    [...$('#songRow').querySelectorAll('.song > div[data-id]')].forEach(holder => {
-      spotifyAPI.createController(holder, {uri: `spotify:track:${holder.dataset.id}`, width: '100%', height: 152}, ctrl => {
-        const me = {ctrl, playing: false};
-        songCtrls.push(me);
-        ctrl.addListener('playback_update', e => {
-          const nowPlaying = !e.data.isPaused;
-          if (nowPlaying && !me.playing) {
-            clearTimeout(resumeTimer);
-            songCtrls.forEach(o => { if (o !== me && o.playing) { o.playing = false; o.ctrl.pause(); } });
-            music.songStarted();
-          }
-          me.playing = nowPlaying;
-          if (!songCtrls.some(o => o.playing)) {
-            clearTimeout(resumeTimer);
-            resumeTimer = setTimeout(() => { if (!songCtrls.some(o => o.playing)) music.songStopped(); }, 900);
-          }
-        });
+  const fmt = ms => { const s = Math.max(0, Math.round(ms / 1000)); return `${s / 60 | 0}:${String(s % 60).padStart(2, '0')}`; };
+  function showSong() {
+    $('#pNum').textContent = `SONG ${songIdx + 1} OF ${SONGS.length}`;
+    // the song's cover on the record label (Spotify's public oEmbed); the heart stays if it can't load
+    fetch(`https://open.spotify.com/oembed?url=https://open.spotify.com/track/${SONGS[songIdx]}`).then(r => r.json()).then(d => {
+      if (!d.thumbnail_url) return;
+      const lbl = $('#discLabel'), img = Object.assign(new Image(), {src: d.thumbnail_url, alt: ''});
+      img.onload = () => { lbl.querySelector('img')?.remove(); lbl.prepend(img); };
+    }).catch(() => {});
+  }
+  // Phones often won't let the page start Spotify for her: if a song doesn't start, point at Spotify's own ▶ in the card
+  let nudgeTimer = 0;
+  function expectStart(ms) {
+    clearTimeout(nudgeTimer);
+    nudgeTimer = setTimeout(() => { if (!songPlaying && songWanted) $('#player').classList.add('nudge'); }, ms);
+  }
+  function setPlaying(on) {
+    if (on) { clearTimeout(nudgeTimer); $('#player').classList.remove('nudge'); }
+    if (on === songPlaying) return;
+    songPlaying = on;
+    $('#songs').classList.toggle('playing', on);
+    clearTimeout(resumeTimer);
+    if (on) music.songStarted();
+    else resumeTimer = setTimeout(() => { if (!songPlaying) music.songStopped(); }, 900);
+  }
+  // Each song gets a fresh Spotify player (more reliable than swapping the song inside one player).
+  let songGen = 0, lastUpdate = 0;
+  function mountPlayer(autoplay = false) {
+    if (!spotifyAPI) return;
+    const gen = ++songGen;
+    try { songCtrl?.destroy(); } catch (e) {}
+    songCtrl = null;
+    const holder = document.createElement('div');
+    $('#songEmbed').replaceChildren(holder);
+    spotifyAPI.createController(holder, {uri: `spotify:track:${SONGS[songIdx]}`, width: '100%', height: 80}, ctrl => {
+      if (gen !== songGen) { try { ctrl.destroy(); } catch (e) {} return; }   // she already skipped on
+      songCtrl = ctrl;
+      if (autoplay) {                                   // start the new song (Spotify may say "ready" before we're listening, so also try after a moment)
+        let tried = false;
+        const go = () => { if (tried || gen !== songGen) return; tried = true; ctrl.play(); };
+        ctrl.addListener('ready', go); setTimeout(go, 1200);
+        expectStart(3500);
+      }
+      ctrl.addListener('playback_update', e => {
+        if (gen !== songGen) return;
+        const d = e.data;
+        lastUpdate = performance.now();
+        if (d.duration) {
+          // the song reached its end: go on to the next one
+          if (d.isPaused && songPlaying && songDur && songPos > songDur - 1500) { changeSong(1, true); return; }
+          songPos = d.position; songDur = d.duration;
+          $('#pBar').style.width = (100 * d.position / d.duration).toFixed(2) + '%';
+          $('#pTime').textContent = `${fmt(d.position)} / ${fmt(d.duration)}`;
+        }
+        setPlaying(!d.isPaused);
       });
     });
+    showSong();
   }
-  // backup if the Spotify API is blocked: tapping into a song still pauses the background music
+  // Spotify sometimes goes quiet when a song (or its 30s preview) ends: treat silence as the end
+  setInterval(() => {
+    if (!songPlaying || performance.now() - lastUpdate < 3000) return;
+    if (songDur && songPos > songDur - 2500) changeSong(1, true); else setPlaying(false);
+  }, 1000);
+  function changeSong(step, autoplay = songPlaying || songWanted) {
+    songIdx = (songIdx + step + SONGS.length) % SONGS.length;
+    songPos = songDur = 0; songWanted = autoplay;
+    $('#pBar').style.width = '0%'; $('#pTime').textContent = '0:00 / 0:00';
+    setPlaying(false);
+    if (spotifyAPI) mountPlayer(autoplay);
+    else { showSong(); $('#songEmbed iframe').src = `https://open.spotify.com/embed/track/${SONGS[songIdx]}?utm_source=generator`; }
+  }
+  function togglePlay() {
+    songWanted = !songPlaying;
+    if (!songWanted) { clearTimeout(nudgeTimer); $('#player').classList.remove('nudge'); }
+    if (!songCtrl) { if (songWanted) expectStart(0); return; }       // Spotify's API didn't load: her tap on ▶ still works
+    if (songPlaying) songCtrl.pause();
+    else { songCtrl.togglePlay(); expectStart(2000); }             // Spotify starts a fresh song most reliably with its own toggle
+  }
+  // floating music notes off the record while a song plays
+  setInterval(() => {
+    if (!songPlaying || document.hidden) return;
+    const deck = $('#deck'), n = document.createElement('span');
+    n.className = 'flynote'; n.textContent = ['♪', '♫', '♬', '♩'][Math.random() * 4 | 0];
+    n.style.cssText = `left:${(20 + Math.random() * 60).toFixed(0)}%;top:${(15 + Math.random() * 30).toFixed(0)}%;--dx:${((Math.random() - .5) * 120).toFixed(0)}px;--r:${((Math.random() - .5) * 60).toFixed(0)}deg;font-size:${18 + Math.random() * 14 | 0}px`;
+    deck.appendChild(n); setTimeout(() => n.remove(), 2700);
+  }, 650);
+  // backup if the Spotify API is blocked: tapping into the player still pauses the background music
   addEventListener('blur', () => setTimeout(() => {
     const f = document.activeElement;
-    if (f && f.tagName === 'IFRAME' && f.closest('#songRow')) music.songStarted();
+    if (f && f.tagName === 'IFRAME' && f.closest('#songEmbed')) music.songStarted();
   }, 0));
 
   let actx;
@@ -826,7 +984,7 @@
   document.addEventListener('click', e => {
     const b = document.body.classList;
     if (b.contains('locked') || b.contains('noscroll')) return;
-    if (e.target.closest('a,button,input,textarea,select,.song,#musicBtn')) return;
+    if (e.target.closest('a,button,input,textarea,select,.deck,.player,#musicBtn')) return;
     if (e.target.closest('#camroll') && !$('#camroll').classList.contains('ready')) return;   // let the roll play a little first
     const y = nextStop();
     if (y == null) return;
@@ -1023,9 +1181,17 @@
     $('#letterText').innerHTML = '';
     (secret?.letter || []).forEach(line => $('#letterText').appendChild(Object.assign(document.createElement('span'), {className: 'ln', textContent: line})));
     // songs
-    $('#songRow').innerHTML = SONGS.map(id =>
-      `<div class="song"><div data-id="${id}"><iframe src="https://open.spotify.com/embed/track/${id}?utm_source=generator" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="Spotify song"></iframe></div></div>`).join('');
-    if (spotifyAPI) mountSongs();   // swap the plain embeds for controllable ones (pause each other + the music)
+    // playlist player: a plain embed first, swapped for a controllable one as soon as Spotify's API is ready
+    $('#songEmbed').innerHTML = `<iframe src="https://open.spotify.com/embed/track/${SONGS[0]}?utm_source=generator" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="Spotify song"></iframe>`;
+    document.body.classList.add('built');
+    if (spotifyAPI) mountPlayer(); else showSong();
+    $('#pPlay').addEventListener('click', togglePlay);
+    $('#disc').addEventListener('click', togglePlay);
+    $('#pNext').addEventListener('click', () => changeSong(1));
+    $('#pPrev').addEventListener('click', () => {      // like a real player: first press restarts the song, a second press goes back a song
+      if (songPos > 3000 && songCtrl) { songCtrl.seek(0); songPos = 0; $('#pBar').style.width = '0%'; $('#pTime').textContent = `0:00 / ${fmt(songDur)}`; }
+      else changeSong(-1);
+    });
     // ending hearts
     const end = $('#ending');
     for (let i = 0; i < 46; i++) {
