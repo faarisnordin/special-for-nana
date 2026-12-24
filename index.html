@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#7a0a12">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Dancing+Script:wght@500;600&family=Playfair+Display:ital,wght@1,700&family=Cinzel:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Dancing+Script:wght@500;600&family=Playfair+Display:ital,wght@1,700&family=Cinzel:wght@500&family=Caveat:wght@500;600&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
 <style>
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;padding:0}
@@ -112,7 +112,7 @@
   body.noscroll{overflow:hidden}
 
   /* red heart-pattern background (striped hearts, deep red tone) */
-  #photos .stage,#letter,#songs,#ending,#camroll{background-color:#7d0a13;
+  #photos .stage,#songs,#ending,#camroll{background-color:#7d0a13;
     background-image:radial-gradient(ellipse at 50% 42%,rgba(255,70,90,.14) 0%,rgba(0,0,0,0) 45%,rgba(30,0,4,.55) 100%),
       url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='56'%3E%3Cdefs%3E%3Cpattern id='s' width='3' height='4' patternUnits='userSpaceOnUse'%3E%3Crect width='1.4' height='4' fill='%23000' fill-opacity='.2'/%3E%3C/pattern%3E%3C/defs%3E%3Crect width='64' height='56' fill='url(%23s)' opacity='.55'/%3E%3Cg fill='%23e0203a' fill-opacity='.62'%3E%3Cpath transform='translate(-0.2 -3.2) scale(1.35)' d='M12 21s-7.5-4.6-9.6-9.3C.9 8.3 3 4.5 6.6 4.5c2.1 0 3.6 1.2 4.4 2.5.8-1.3 2.3-2.5 4.4-2.5 3.6 0 5.7 3.8 4.2 7.2C19.5 16.4 12 21 12 21z'/%3E%3Cpath transform='translate(31.8 24.8) scale(1.35)' d='M12 21s-7.5-4.6-9.6-9.3C.9 8.3 3 4.5 6.6 4.5c2.1 0 3.6 1.2 4.4 2.5.8-1.3 2.3-2.5 4.4-2.5 3.6 0 5.7 3.8 4.2 7.2C19.5 16.4 12 21 12 21z'/%3E%3C/g%3E%3Cg fill='url(%23s)'%3E%3Cpath transform='translate(-0.2 -3.2) scale(1.35)' d='M12 21s-7.5-4.6-9.6-9.3C.9 8.3 3 4.5 6.6 4.5c2.1 0 3.6 1.2 4.4 2.5.8-1.3 2.3-2.5 4.4-2.5 3.6 0 5.7 3.8 4.2 7.2C19.5 16.4 12 21 12 21z'/%3E%3Cpath transform='translate(31.8 24.8) scale(1.35)' d='M12 21s-7.5-4.6-9.6-9.3C.9 8.3 3 4.5 6.6 4.5c2.1 0 3.6 1.2 4.4 2.5.8-1.3 2.3-2.5 4.4-2.5 3.6 0 5.7 3.8 4.2 7.2C19.5 16.4 12 21 12 21z'/%3E%3C/g%3E%3C/svg%3E");
     background-size:100% 100%,64px 56px}
@@ -140,35 +140,90 @@
   .write .sp{display:inline-block;width:.28em}
 
   /* ---------- 4. Love letter ---------- */
-  #letter{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:40px;padding:80px 18px}
-  #letter{position:relative;overflow:hidden}
-  #letter > :not(.lv){position:relative;z-index:1}
-  /* envelope: back + open flap behind the letter, front pocket over the letter's bottom */
-  .envelope{position:relative;width:min(560px,100%);padding:0 12px;margin-top:70px;filter:drop-shadow(0 22px 30px rgba(0,0,0,.4))}
-  .env-back{position:absolute;left:0;right:0;bottom:0;height:230px;border-radius:0 0 14px 14px;background:linear-gradient(#e58e9c,#d9707f)}
-  .env-flap{position:absolute;left:0;right:0;bottom:229px;height:120px;background:linear-gradient(to top,#e58e9c,#f0aab5);clip-path:polygon(0 100%,50% 0,100% 100%)}
-  .env-front{position:absolute;left:0;right:0;bottom:0;height:160px;z-index:3;border-radius:0 0 14px 14px;
-    background:linear-gradient(160deg,#f9d3d8,#f1b3bd 60%,#ec9fac);clip-path:polygon(0 0,50% 52%,100% 0,100% 100%,0 100%)}
-  .env-front::before,.env-front::after{content:'';position:absolute;top:0;width:50%;height:100%;background:rgba(255,255,255,.12)}
-  .env-front::before{left:0;clip-path:polygon(0 0,100% 52%,0 100%)} .env-front::after{right:0;clip-path:polygon(100% 0,0 52%,100% 100%);background:rgba(0,0,0,.04)}
-  .seal{position:absolute;left:50%;bottom:58px;z-index:4;width:54px;height:54px;margin-left:-27px;border-radius:50%;
-    background:radial-gradient(circle at 35% 30%,#e8324a,#a50d22);box-shadow:0 3px 8px rgba(0,0,0,.35),inset 0 0 0 4px rgba(255,255,255,.12);display:grid;place-items:center;color:#ffd5dc;animation:beat 1.8s ease-in-out infinite}
-  .seal svg{width:24px;height:24px}
-  .card{position:relative;z-index:2;width:100%;padding:30px 16px 196px;border-radius:10px;color:#8a1c2b;
-    background:linear-gradient(#fffaf4,#fdf0ea);
-    box-shadow:0 -4px 18px rgba(0,0,0,.18);transform:translateY(150px);transition:transform 1.4s cubic-bezier(.3,1.1,.4,1)}
-  .envelope.open .card{transform:none}
-  .card h3{margin:0 0 18px;text-align:center;font:700 32px/1.2 'Dancing Script',cursive;color:#b0172f}
-  .card p{margin:0;font:500 clamp(17px,4.4vw,24px)/1.75 'Dancing Script',cursive;text-align:center}
-  /* floating "love" words and hearts around the envelope */
-  .lv{position:absolute;bottom:-50px;z-index:0;pointer-events:none;color:#ff6b81;animation:lvUp linear infinite}
-  .lv.word{font:400 26px/1 'Great Vibes',cursive;color:#ffc2cc}
-  .lv > *{display:block;animation:sway ease-in-out infinite alternate}
-  @keyframes lvUp{0%{transform:translateY(0);opacity:0}10%{opacity:var(--o,.8)}85%{opacity:var(--o,.8)}100%{transform:translateY(calc(-1 * var(--travel,100vh)));opacity:0}}
-  .card .ln{display:block;clip-path:inset(0 100% 0 0);transition:clip-path 1.6s linear}
-  .card .ln.go{clip-path:inset(0 0 0 0)}
-  .sign{font:400 clamp(30px,8vw,44px)/1 'Great Vibes',cursive;text-align:center;opacity:0;transition:opacity 1.2s}
-  .sign.go{opacity:1}
+  /* a sealed envelope in the snow -> tap -> the letter unfolds -> a surprise (galaxy that turns into our picture) */
+  #letter{position:relative;overflow:hidden;overflow:clip;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;
+    padding:44px 16px calc(40px + env(safe-area-inset-bottom));background:radial-gradient(ellipse at 50% 40%,#1a0711 0%,#0a0308 60%,#050205 100%)}
+  #letter .edge{position:absolute;left:0;right:0;height:46px;opacity:.7;pointer-events:none}
+  #letter .edge.t{top:0;background:linear-gradient(#3a050b,transparent)} #letter .edge.b{bottom:0;background:linear-gradient(transparent,#3a050b)}
+  #snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+  .lt-intro{position:absolute;left:16px;right:16px;top:46%;transform:translateY(-50%);text-align:center;color:#fff;pointer-events:none}
+  .lt-intro i{display:block;font:500 28px/1.2 Caveat,cursive;color:#ffc4dc;margin-bottom:6px}
+  .lt-intro b{display:block;font:italic 700 clamp(27px,7.6vw,40px)/1.2 'Playfair Display',serif}
+  .lt-intro > *{opacity:0;filter:blur(6px);transform:translateY(8px);transition:opacity .8s,filter .8s,transform .8s}
+  .lt-intro b{transition-delay:.35s}
+  .lt-intro.on > *{opacity:1;filter:none;transform:none}
+  .env{position:absolute;left:50%;top:46%;width:min(310px,80vw);aspect-ratio:300/208;margin:0;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;
+    transform:translate(-50%,-50%) scale(.8);opacity:0;visibility:hidden;perspective:900px;transition:opacity .8s,transform 1s cubic-bezier(.2,1.3,.4,1),visibility 0s}
+  .env.in{opacity:1;visibility:visible;transform:translate(-50%,-50%)}
+  .env::before{content:'';position:absolute;inset:-34%;background:radial-gradient(ellipse,rgba(255,95,165,.42),transparent 66%);opacity:.55;animation:envGlow 3.4s ease-in-out infinite}
+  @keyframes envGlow{50%{opacity:.95}}
+  .env.sealed .e-all{animation:envFloat 3.6s ease-in-out infinite}
+  @keyframes envFloat{50%{transform:translateY(-6px)}}
+  .e-all,.e-all > *{position:absolute;display:block}
+  .e-all{inset:0}
+  .e-back{inset:0;border-radius:9px;background:linear-gradient(#cfcacd,#dedadc)}
+  .e-sheet{left:5%;right:5%;top:7%;bottom:7%;z-index:2;border-radius:5px;background:linear-gradient(115deg,#fbfaf9,#ecebea 45%,#f8f7f6 60%,#eeedec);transition:transform .9s cubic-bezier(.3,.9,.4,1)}
+  .e-pocket{inset:0;z-index:3;width:100%;height:100%;filter:drop-shadow(0 0 1px rgba(0,0,0,.25))}
+  .e-flap{left:0;top:0;width:100%;height:58%;z-index:5;transform-origin:50% 0;transition:transform .85s cubic-bezier(.5,.1,.3,1),z-index 0s .4s;filter:drop-shadow(0 1px 2px rgba(0,0,0,.28))}
+  .env.sealed .e-flap{animation:flapPeek 4.5s ease-in-out 2.4s infinite}
+  @keyframes flapPeek{0%,70%,100%{transform:rotateX(0)}82%{transform:rotateX(14deg)}}
+  .env.open .e-flap{transform:rotateX(180deg);z-index:1}
+  .env.open .e-sheet{transform:translateY(-27%);transition-delay:.55s}
+  .e-name{left:0;right:0;top:70%;z-index:6;text-align:center;font:500 25px/1 Caveat,cursive;color:#3d3a3d;transition:opacity .4s}
+  .e-name span{display:inline-block;padding:0 6px;clip-path:inset(-20% 100% -20% 0);transition:clip-path 1.1s linear .9s}
+  .e-name svg{display:block;width:62px;height:7px;margin:2px auto 0;fill:none;stroke:#8d888c;stroke-width:1;stroke-dasharray:64;stroke-dashoffset:64;transition:stroke-dashoffset .6s 2s}
+  .env.in .e-name span{clip-path:inset(-20% 0 -20% 0)} .env.in .e-name svg{stroke-dashoffset:0}
+  .e-stamp{right:5%;bottom:6%;z-index:6;width:15%;opacity:.35;transform:rotate(-14deg);transition:opacity .4s}
+  .env.open .e-name,.env.open .e-stamp{opacity:0}
+  .e-seal{left:50%;top:50%;z-index:7;width:21%;aspect-ratio:1;transform:translate(-50%,-50%);filter:drop-shadow(0 3px 4px rgba(60,0,20,.45))}
+  .e-seal svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;transition:transform .7s cubic-bezier(.2,.7,.4,1),opacity .6s .1s}
+  .e-seal .w1{clip-path:polygon(50% 50%,50% -20%,-20% -20%,-20% 78%)} .e-seal .w2{clip-path:polygon(50% 50%,50% -20%,120% -20%,120% 78%)} .e-seal .w3{clip-path:polygon(50% 50%,-20% 78%,-20% 120%,120% 120%,120% 78%)}
+  .e-seal .crack{fill:none;stroke:#ffd98a;stroke-width:2.4;stroke-linecap:round;stroke-dasharray:60;stroke-dashoffset:60;transition:stroke-dashoffset .45s ease-out,opacity .3s;filter:drop-shadow(0 0 3px #ffb52e)}
+  .env.crack .e-seal .crack{stroke-dashoffset:0}
+  .env.burst .e-seal .crack{opacity:0}
+  .env.burst .w1{transform:translate(-55%,-30%) rotate(-40deg);opacity:0} .env.burst .w2{transform:translate(55%,-35%) rotate(38deg);opacity:0} .env.burst .w3{transform:translateY(60%) rotate(10deg);opacity:0}
+  .env.away{transform:translate(-50%,40%) rotate(-7deg) scale(.95);opacity:0;pointer-events:none;transition:transform 1s ease-in,opacity .8s ease-in .1s}
+  .env-hint{position:absolute;left:0;right:0;top:calc(46% + min(155px,40vw));text-align:center;font:500 24px/1.2 Caveat,cursive;color:#f5e8ee;opacity:0;pointer-events:none;transition:opacity .6s}
+  .env-hint.on{opacity:.92}
+
+  .paper{position:relative;z-index:1;display:none;width:min(430px,100%);perspective:1400px;color:#2f2a2e}
+  .paper.show{display:block;animation:paperIn 1s cubic-bezier(.2,.8,.3,1) both}
+  @keyframes paperIn{from{transform:translateY(90px) scale(.8);opacity:.2}35%{opacity:1}}
+  .paper .half{position:absolute;left:0;right:0;height:50%;background:linear-gradient(118deg,#fdfcfb 0%,#efedec 28%,#fbfaf9 46%,#eceae9 70%,#f8f7f6 100%);backface-visibility:hidden;-webkit-backface-visibility:hidden}
+  .paper .half.a{top:0;border-radius:12px 12px 0 0}
+  .paper .half.b{top:calc(50% - .5px);border-radius:0 0 12px 12px;transform-origin:50% 0;transform:rotateX(-178deg);box-shadow:inset 0 7px 9px -8px rgba(0,0,0,.2);transition:transform 1.1s cubic-bezier(.4,.1,.3,1)}
+  .paper.flat .half.b{transform:none}
+  .paper .txt{position:relative;display:flex;flex-direction:column;padding:28px 22px 20px;min-height:min(420px,58svh);font:400 clamp(15px,4.1vw,18px)/1.62 'DM Sans',system-ui,sans-serif}
+  .paper h3,.paper p{margin:0;font:inherit}
+  .paper .ln{display:block;margin-bottom:.85em;opacity:0;clip-path:inset(-10% 100% -10% 0);transition:clip-path 1.3s linear,opacity .5s}
+  .paper .ln.go{opacity:1;clip-path:inset(-10% -4% -10% 0)}
+  .paper .sign{margin-top:auto;padding-top:14px;text-align:right;font:500 26px/1.1 Caveat,cursive;color:#4b444a;opacity:0;transition:opacity 1.2s}
+  .paper .sign.go{opacity:1}
+  .pill{position:relative;z-index:1;width:min(430px,100%);padding:16px 20px;border:0;border-radius:999px;cursor:pointer;color:#3d0d22;font:500 16px/1.2 'DM Sans',system-ui,sans-serif;
+    background:linear-gradient(100deg,#ff9fcb,#ffb4d8 45%,#f98dbd);box-shadow:0 0 26px rgba(255,110,175,.45)}
+  .pill:active{transform:scale(.98)}
+  #openGift{display:none;opacity:0;transform:translateY(10px);transition:opacity .8s,transform .8s}
+  #openGift.show{display:block} #openGift.on{opacity:1;transform:none;animation:pillGlow 2s ease-in-out 1s infinite}
+  @keyframes pillGlow{50%{box-shadow:0 0 40px rgba(255,110,175,.85)}}
+  #letter > .label{display:none;position:relative} #letter.done > .label{display:block}
+
+  /* the surprise: full-screen galaxy of characters that becomes our picture */
+  #galaxy{position:fixed;inset:0;z-index:60;background:radial-gradient(ellipse at 50% 38%,#250a1c 0%,#0b0409 55%,#040204 100%);opacity:0;visibility:hidden;transition:opacity .7s,visibility 0s .7s;touch-action:none;user-select:none;-webkit-user-select:none;overflow:hidden}
+  #galaxy.on{opacity:1;visibility:visible;transition:opacity .7s}
+  #galaxy canvas{position:absolute;inset:0;width:100%;height:100%}
+  .gx-spin,.gx-cap{position:absolute;left:16px;right:16px;text-align:center;opacity:0;pointer-events:none;transition:opacity .7s}
+  .gx-spin{top:66%} .gx-spin.on{opacity:1;pointer-events:auto}
+  .gx-spin small{display:block;margin-bottom:10px;font:400 13px/1 'DM Sans',system-ui,sans-serif;color:#f6cfe2}
+  .gx-spin .pill{width:auto;padding:15px 28px;animation:pillGlow 1.6s ease-in-out infinite}
+  .gx-cap{bottom:calc(104px + env(safe-area-inset-bottom));color:#fff}
+  .gx-cap b{display:block;font:600 clamp(36px,10.5vw,50px)/1 Caveat,cursive}
+  .gx-cap i{display:block;margin-top:8px;font:500 23px/1.15 Caveat,cursive;color:#ffd3e6}
+  .gx-cap small{display:block;margin-top:10px;font:400 12px/1.3 'DM Sans',system-ui,sans-serif;color:rgba(255,220,236,.62);opacity:0;transition:opacity 1s 2.6s}
+  .gx-cap b,.gx-cap i{clip-path:inset(-20% 100% -20% 0);transition:clip-path 1.2s linear} .gx-cap i{transition-delay:1.1s}
+  .gx-cap.on{opacity:1} .gx-cap.on b,.gx-cap.on i{clip-path:inset(-20% -2% -20% 0)} .gx-cap.on small{opacity:1}
+  #gxDone{position:absolute;left:50%;bottom:calc(30px + env(safe-area-inset-bottom));width:min(430px,calc(100% - 32px));transform:translateX(-50%);opacity:0;pointer-events:none;transition:opacity .8s}
+  #gxDone.on{opacity:1;pointer-events:auto}
+  .gx-em{position:absolute;left:50%;top:40%;font-size:30px;line-height:1;pointer-events:none}
 
   /* ---------- 5. Songs ---------- */
   /* a playlist page: spinning vinyl, a little player card, music-note staves that sway */
@@ -423,18 +478,31 @@
 
   <!-- 4. Letter -->
   <section id="letter">
-    <div class="envelope" id="envelope">
-      <div class="env-flap"></div>
-      <div class="env-back"></div>
-      <div class="card">
-        <h3>My Dearest,</h3>
+    <div class="edge t"></div><div class="edge b"></div>
+    <canvas id="snow" aria-hidden="true"></canvas>
+    <div class="lt-intro" id="ltIntro"><i>Nana,</i><b>this one is for you 💌</b></div>
+    <button class="env sealed" id="env" type="button" aria-label="Open the letter">
+      <span class="e-all">
+        <span class="e-back"></span>
+        <svg class="e-flap" viewBox="0 0 300 120" preserveAspectRatio="none"><defs><linearGradient id="efg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbfaf9"/><stop offset="1" stop-color="#e9e6e7"/></linearGradient></defs><path d="M9 0H291Q300 0 293 6L158 115Q150 121 142 115L7 6Q0 0 9 0Z" fill="url(#efg)"/></svg>
+        <span class="e-sheet"></span>
+        <svg class="e-pocket" viewBox="0 0 300 208" preserveAspectRatio="none"><path d="M0 7Q0 0 6 5L150 112L10 208Q0 208 0 198Z" fill="#eeebec"/><path d="M300 7Q300 0 294 5L150 112L290 208Q300 208 300 198Z" fill="#e8e5e6"/><path d="M4 204L143 104Q150 99 157 104L296 204Q294 208 288 208H12Q6 208 4 204Z" fill="#f5f3f3" stroke="#d3ced1" stroke-width=".8"/></svg>
+        <span class="e-name"><span>Nana</span><svg viewBox="0 0 62 7"><path d="M1 4C14 1 24 6 36 3S54 3 61 4"/></svg></span>
+        <svg class="e-stamp" viewBox="0 0 50 50" fill="none" stroke="#6b6167"><circle cx="25" cy="25" r="23" stroke-width="1.6"/><circle cx="25" cy="25" r="17"/><path d="M10 23H40M10 27H40" stroke-width=".8"/><path d="M25 21c-3-4-8 0-3 4l3 3 3-3c5-4 0-8-3-4z" fill="#6b6167" stroke="none"/></svg>
+        <span class="e-seal" id="seal"></span>
+      </span>
+    </button>
+    <div class="env-hint" id="envHint">open it, beautiful</div>
+    <article class="paper" id="paper">
+      <div class="half a"></div><div class="half b"></div>
+      <div class="txt">
+        <h3 class="ln">My Dearest,</h3>
         <!-- The letter is stored encrypted in photos/secret.enc and filled in after unlock. -->
         <p id="letterText"></p>
+        <div class="sign" id="sign">With all my love</div>
       </div>
-      <div class="env-front"></div>
-      <div class="seal"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.3 3 4.5 6.6 4.5c2.1 0 3.6 1.2 4.4 2.5.8-1.3 2.3-2.5 4.4-2.5 3.6 0 5.7 3.8 4.2 7.2C19.5 16.4 12 21 12 21z"/></svg></div>
-    </div>
-    <div class="sign" id="sign">With all my love</div>
+    </article>
+    <button class="pill" id="openGift" type="button">open for surprise 🎁</button>
     <div class="label">TAP TO CONTINUE</div>
   </section>
 
@@ -579,6 +647,14 @@
     </div>
   </section>
 </main>
+
+<!-- the letter's surprise -->
+<div id="galaxy" aria-hidden="true">
+  <canvas id="gx"></canvas>
+  <div class="gx-spin" id="gxSpin"><small>spin the galaxy</small><button class="pill" id="gxTap" type="button">Tap!</button></div>
+  <div class="gx-cap" id="gxCap"><b>Nana</b><i>you &amp; me, written in the stars</i><small id="gxHint">swipe sideways and it turns back into stars</small></div>
+  <button class="pill" id="gxDone" type="button">continue ♡</button>
+</div>
 
 <script>
 (() => {
@@ -985,6 +1061,7 @@
     const b = document.body.classList;
     if (b.contains('locked') || b.contains('noscroll')) return;
     if (e.target.closest('a,button,input,textarea,select,.deck,.player,#musicBtn')) return;
+    if (e.target.closest('#letter') && letterState !== 'done') { openLetter(); return; }   // first open the letter and its surprise
     if (e.target.closest('#camroll') && !$('#camroll').classList.contains('ready')) return;   // let the roll play a little first
     const y = nextStop();
     if (y == null) return;
@@ -1138,6 +1215,199 @@
     rollRaf = requestAnimationFrame(step);
   }
 
+  /* ===== Love letter: snow, sealed envelope, unfolding letter ===== */
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  let letterState = 'idle';                               // idle -> sealed -> opening -> read -> done
+  function startSnow() {
+    const sec = $('#letter'), cv = $('#snow'), c = cv.getContext('2d');
+    let W = 0, H = 0, on = false, raf = 0, last = 0;
+    const dpr = Math.min(2, devicePixelRatio || 1);
+    const size = () => { W = sec.offsetWidth; H = sec.offsetHeight; cv.width = W * dpr; cv.height = H * dpr; c.setTransform(dpr, 0, 0, dpr, 0, 0); };
+    size(); new ResizeObserver(size).observe(sec);
+    const flakes = Array.from({length: 46}, (_, i) => ({x: Math.random(), y: Math.random(), big: i % 4 === 0, s: .6 + Math.random(), v: 14 + Math.random() * 24, p: Math.random() * 6.3}));
+    const draw = now => {
+      const dt = Math.min(.05, (now - last) / 1000); last = now;
+      c.clearRect(0, 0, W, H); c.fillStyle = c.strokeStyle = '#fff'; c.lineCap = 'round';
+      for (const f of flakes) {
+        f.y += f.v * dt / H; if (f.y > 1.03) { f.y = -.03; f.x = Math.random(); }
+        const x = f.x * W + Math.sin(now / 1700 + f.p) * 12, y = f.y * H;
+        c.globalAlpha = f.big ? .75 : .5;
+        if (!f.big) { c.beginPath(); c.arc(x, y, f.s, 0, 7); c.fill(); continue; }
+        c.lineWidth = 1; c.beginPath();
+        for (let k = 0; k < 6; k++) { const a = k * Math.PI / 3 + now / 4000 + f.p, r = 3 + f.s * 1.8; c.moveTo(x, y); c.lineTo(x + Math.cos(a) * r, y + Math.sin(a) * r); }
+        c.stroke();
+      }
+      raf = on ? requestAnimationFrame(draw) : 0;
+    };
+    new IntersectionObserver(es => { on = es[0].isIntersecting; if (on && !raf) { last = performance.now(); raf = requestAnimationFrame(draw); } }).observe(sec);
+  }
+  function buildSeal() {                                  // three pieces of the same wax seal, so it can break apart
+    const wax = `<path d="M50 3C63 1 70 9 79 14S96 30 95 44 101 63 92 74 76 92 63 95 38 99 27 92 7 78 5 64-1 41 7 29 22 11 32 7 43 4 50 3Z" fill="#f0447f"/><circle cx="50" cy="50" r="36" fill="#cf1f5c"/><circle cx="50" cy="50" r="36" fill="none" stroke="#a3123f" stroke-width="2.5"/><path d="M17 38A36 36 0 0 1 47 14" fill="none" stroke="#ff9dc0" stroke-width="3" stroke-linecap="round" opacity=".8"/><g fill="none" stroke-linecap="square" stroke-linejoin="miter" stroke-width="5.5"><path d="M38 65V37L62 65V37" stroke="#8f0c37"/><path d="M38 63.2V35.2L62 63.2V35.2" stroke="#f0689a"/></g>`;
+    $('#seal').innerHTML = [1, 2, 3].map(i => `<svg class="w${i}" viewBox="0 0 100 100">${wax}</svg>`).join('') +
+      '<svg viewBox="0 0 100 100"><path class="crack" d="M50 50L46 36 52 24 50 6"/><path class="crack" d="M50 50L36 56 26 68 9 72"/><path class="crack" d="M50 50L64 58 76 64 91 73"/></svg>';
+  }
+  async function letterIntro() {
+    if (letterState !== 'idle') return;
+    letterState = 'intro';
+    $('#ltIntro').classList.add('on'); await wait(2700);
+    $('#ltIntro').classList.remove('on'); await wait(750);
+    $('#env').classList.add('in'); letterState = 'sealed';
+    await wait(1300); if (letterState === 'sealed') $('#envHint').classList.add('on');
+  }
+  const keepInView = (el, pad) => { const b = el.getBoundingClientRect().bottom + pad - innerHeight; if (b > 4) smoothScrollTo(scrollY + b); };
+  async function openLetter() {
+    if (letterState !== 'sealed') return;
+    letterState = 'opening';
+    const env = $('#env'), hint = $('#envHint'), paper = $('#paper'), btn = $('#openGift');
+    env.classList.remove('sealed'); env.classList.add('crack');
+    hint.textContent = 'opening...'; hint.classList.add('on');
+    tone(1400, 0, .04, 'square', .04); tone(900, .16, .05, 'square', .04);
+    await wait(650); env.classList.add('burst');
+    await wait(500); env.classList.add('open');            // flap lifts, letter peeks out
+    await wait(1700); hint.classList.remove('on');
+    paper.classList.add('show'); env.classList.add('away');
+    await wait(1000); paper.classList.add('flat');         // unfolds
+    await wait(1200);
+    for (const l of paper.querySelectorAll('.ln')) { l.classList.add('go'); keepInView(l, 40); await wait(1250); }
+    $('#sign').classList.add('go'); await wait(900);
+    btn.classList.add('show'); void btn.offsetWidth; btn.classList.add('on');
+    letterState = 'read'; keepInView(btn, 30);
+  }
+
+  /* ===== The surprise: a galaxy of tiny characters that turns into our picture ===== */
+  const GLYPHS = '.:-+=cosn#%@';
+  let starPic = null;                                     // brightness map of our picture, decrypted after unlock
+  function loadStarPic() {
+    return fetchBytes('photos/stars.enc').then(b => open(b, keys)).then(async p => {
+      if (!p) return;
+      const im = new Image(); im.src = URL.createObjectURL(new Blob([p], {type: 'image/png'})); await im.decode(); starPic = im;
+    }).catch(() => {});
+  }
+  function starCells(w) {                                 // picture -> grid of characters, w = width on screen
+    if (!starPic) return {cells: [], row: 5};
+    const cols = Math.round(w / 2.7), row = w / cols * 1.5, h = w * starPic.naturalHeight / starPic.naturalWidth, rows = Math.round(h / row);
+    const cv = document.createElement('canvas'), c = cv.getContext('2d', {willReadFrequently: true});
+    cv.width = cols; cv.height = rows; c.imageSmoothingQuality = 'high'; c.drawImage(starPic, 0, 0, cols, rows);
+    const d = c.getImageData(0, 0, cols, rows).data, cells = [];
+    for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) {
+      const l = d[(y * cols + x) * 4] / 255;
+      if (l > .07) cells.push([(x + .5) / cols - .5, ((y + .5) / rows - .5) * h / w, l, Math.min(GLYPHS.length - 1, Math.floor(l * GLYPHS.length))]);
+    }
+    for (let i = cells.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [cells[i], cells[j]] = [cells[j], cells[i]]; }
+    return {cells, row};
+  }
+  function glyphAtlas() {
+    const cv = document.createElement('canvas'), c = cv.getContext('2d');
+    cv.width = 1024; cv.height = 64; c.fillStyle = '#fff'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = '700 62px "Courier New",monospace';
+    [...GLYPHS].forEach((g, i) => c.fillText(g, i * 64 + 32, 34));
+    return cv;
+  }
+  const VERT = `attribute vec4 aG;attribute vec4 aT;uniform vec2 uRes;uniform vec4 uView;uniform vec4 uGal;uniform vec3 uPic;uniform float uT,uM;varying vec4 vC;varying vec2 vG;
+    void main(){
+      float a=aG.y+uGal.x,r=aG.x;vec2 f=vec2(cos(a),sin(a))*r;
+      float dep=f.y*cos(uGal.y);vec2 g=vec2(f.x,f.y*sin(uGal.y)+aG.z*cos(uGal.y))*(1.+dep*.22);
+      float cr=cos(uGal.z),sr=sin(uGal.z);g=mat2(cr,sr,-sr,cr)*g*uView.x*uGal.w;
+      float has=step(0.,aT.w),m=clamp(uM*1.7-aG.w*.7,0.,1.);m=m*m*(3.-2.*m);
+      vec2 t=mix(g*1.25,aT.xy*uPic.x,has);
+      vec2 p=mix(g,t,m)+vec2(sin(aG.w*40.),cos(aG.w*57.))*sin(m*3.1416)*vec2(46.,20.);
+      p.y+=uView.y;
+      gl_Position=vec4(p.x/uRes.x*2.,-p.y/uRes.y*2.,0.,1.);
+      float tw=.72+.28*sin(uT*2.4+aG.w*60.);
+      gl_PointSize=mix((1.9+fract(aG.w*17.)*1.9+(1.-smoothstep(0.,.2,r))*2.5)*(1.+dep*.3),uPic.y*1.22,m*has)*uView.z;
+      vec3 gc=mix(vec3(1.,.93,.98),mix(vec3(.93,.68,1.),vec3(1.,.52,.8),fract(aG.w*7.)),smoothstep(.02,.65,r));
+      vec3 pc=mix(vec3(.93,.72,.88),vec3(.97,.95,1.),aT.z)*(.3+.95*aT.z)*(.95+.05*tw);
+      vC=vec4(mix(gc*tw*mix(.95,.6,r),pc,m*has),mix(1.,has,m)*min(1.,uGal.w*2.));
+      vG=vec2(max(aT.w,0.),m*has);}`;
+  const FRAG = `precision mediump float;uniform sampler2D uA;varying vec4 vC;varying vec2 vG;
+    void main(){vec2 q=gl_PointCoord;float d=smoothstep(.5,.12,length(q-.5));float g=texture2D(uA,vec2((vG.x+q.x)/16.,q.y)).a;vec2 b=step(abs(q-.5),vec2(.31,.4));float base=b.x*b.y*(.1+.5*vG.x/12.);float a=mix(d,min(1.,g*1.25+base),vG.y)*vC.a;gl_FragColor=vec4(vC.rgb*a,a);}`;
+
+  function openGalaxy() {
+    if (letterState !== 'read' && letterState !== 'done') return;
+    const box = $('#galaxy'), cv = $('#gx'), spinUI = $('#gxSpin'), cap = $('#gxCap'), done = $('#gxDone');
+    letterState = 'galaxy';
+    document.body.classList.add('noscroll'); box.classList.add('on'); box.setAttribute('aria-hidden', 'false');
+    [spinUI, cap, done].forEach(e => e.classList.remove('on'));
+    // hearts and sparkles fly out
+    for (let i = 0; i < 24; i++) {
+      const e = document.createElement('span'); e.className = 'gx-em'; e.textContent = ['💖', '🎉', '✨', '🌹'][i % 4]; box.appendChild(e);
+      const a = Math.random() * 6.3, d = 70 + Math.random() * innerWidth * .45, x = Math.cos(a) * d, y = Math.sin(a) * d * .8, r = (Math.random() - .5) * 200;
+      e.animate([{transform: 'translate(-50%,-50%) scale(0)'}, {transform: `translate(${x}px,${y}px) scale(1) rotate(${r / 2}deg)`, opacity: 1, offset: .3, easing: 'ease-in'}, {transform: `translate(${x * 1.25}px,${y + innerHeight * .5}px) scale(.8) rotate(${r}deg)`, opacity: 0}],
+        {duration: 2400 + Math.random() * 1100, easing: 'ease-out', fill: 'both'}).onfinish = () => e.remove();
+    }
+    const W = innerWidth, H = innerHeight, dpr = Math.min(3, devicePixelRatio || 1);
+    cv.width = W * dpr; cv.height = H * dpr;
+    const aspect = starPic ? starPic.naturalHeight / starPic.naturalWidth : 1;
+    const picW = Math.min(W * .95, 520, (H - 285) / aspect), picMid = Math.max(20, (H - 235 - picW * aspect) / 2) + picW * aspect / 2 - H / 2;
+    const {cells, row} = starCells(picW);
+    const gl = cv.getContext('webgl', {alpha: true, premultipliedAlpha: true, antialias: false});
+    let alive = true, phase = 'grow', tPhase = performance.now(), spin = 0, vel = .32, elev = .42, roll = .05, morph = 0, morphTo = 0, twist = 0, last = tPhase;
+    const setPhase = p => { phase = p; tPhase = performance.now(); };
+    const finish = () => { cap.classList.add('on'); setTimeout(() => alive && done.classList.add('on'), 2200); };
+
+    if (!gl) {                                            // very old phone: show the picture straight away
+      const c = cv.getContext('2d'); c.scale(dpr, dpr); c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = `700 ${row * 1.2}px "Courier New",monospace`;
+      cells.forEach(([x, y, l, g]) => { c.fillStyle = `rgba(250,238,250,${.35 + l * .65})`; c.fillText(GLYPHS[g], W / 2 + x * picW, H / 2 + picMid + y * picW); });
+      phase = 'portrait'; finish();
+    } else {
+      const N = Math.max(9000, cells.length), G = new Float32Array(N * 4), T = new Float32Array(N * 4);
+      const gauss = () => (Math.random() + Math.random() + Math.random() - 1.5) / 1.5;
+      for (let i = 0; i < N; i++) {
+        const core = Math.random() < .16, r = core ? Math.abs(gauss()) * .2 : .08 + Math.pow(Math.random(), .75) * .92;
+        const a = core ? Math.random() * 6.283 : (i % 3) * 2.0944 + r * 6.2 + gauss() * (Math.random() < .25 ? 1 : .3);
+        G.set([r, a, gauss() * (core ? .09 : .03), Math.random()], i * 4);
+        T.set(cells[i] || [0, 0, 0, -1], i * 4);
+      }
+      const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); return o; };
+      const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, VERT)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FRAG)); gl.linkProgram(pr); gl.useProgram(pr);
+      if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) console.error('galaxy shader', gl.getProgramInfoLog(pr));
+      [['aG', G], ['aT', T]].forEach(([n, d]) => { gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, d, gl.STATIC_DRAW); const l = gl.getAttribLocation(pr, n); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, 4, gl.FLOAT, false, 0, 0); });
+      gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, glyphAtlas()); gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+      gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE); gl.viewport(0, 0, cv.width, cv.height);
+      const U = n => gl.getUniformLocation(pr, n), u = {res: U('uRes'), view: U('uView'), gal: U('uGal'), pic: U('uPic'), t: U('uT'), m: U('uM')};
+      const R = Math.min(W * .47, H * .3, 300), t0 = tPhase;
+      const near = (v, to, dt, k) => v + (to - v) * (1 - Math.exp(-dt * k));
+      const frame = now => {
+        if (!alive) return;
+        const dt = Math.min(.05, (now - last) / 1000), age = (now - tPhase) / 1000; last = now;
+        if (phase === 'grow' && age > 3.4) { setPhase('wait'); spinUI.classList.add('on'); }
+        if (phase === 'spin') {
+          vel = near(vel, age < 1.7 ? 5 : 1.2, dt, 1.8); elev = near(elev, 1.4, dt, 1.6); roll = near(roll, -.5, dt, 1.2);
+          if (age > 1.9) { if (cells.length) morphTo = 1; if (age > (cells.length ? 5.4 : 3)) { setPhase('portrait'); finish(); } }
+        } else if (phase === 'stars') { vel = near(vel, .5, dt, 1.5); elev = near(elev, .75, dt, 1.2); }
+        else if (phase !== 'portrait') vel = near(vel, .32, dt, 1.5);
+        morph += Math.sign(morphTo - morph) * Math.min(Math.abs(morphTo - morph), dt / 2.9);
+        spin -= vel * dt;
+        const gr = Math.min(1, (now - t0) / 3200), grow = 1 - Math.pow(1 - gr, 3);
+        gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+        gl.uniform2f(u.res, W, H); gl.uniform4f(u.view, R, picMid, dpr, 0); gl.uniform4f(u.gal, spin, elev, roll, grow); gl.uniform3f(u.pic, picW, row, 0);
+        gl.uniform1f(u.t, (now - t0) / 1000); gl.uniform1f(u.m, morph);
+        gl.drawArrays(gl.POINTS, 0, N);
+        requestAnimationFrame(frame);
+      };
+      requestAnimationFrame(frame);
+    }
+    $('#gxTap').onclick = () => { if (phase !== 'wait') return; spinUI.classList.remove('on'); setPhase('spin'); };
+    // drag turns the galaxy; a sideways swipe on the picture scatters it into stars, another brings it back
+    let sx = null, px = 0, py = 0;
+    box.onpointerdown = e => { sx = e.target.closest('button') ? null : e.clientX; px = e.clientX; py = e.clientY; };
+    box.onpointermove = e => {
+      if (sx === null) return;
+      if (morph < .5) { spin -= (e.clientX - px) * .008; elev = Math.max(.25, Math.min(1.45, elev + (e.clientY - py) * .005)); }
+      px = e.clientX; py = e.clientY;
+      if (!gl || !cells.length || Math.abs(e.clientX - sx) < 60) return;
+      if (phase === 'portrait') { setPhase('stars'); morphTo = 0; vel = 2.5; sx = null; $('#gxHint').textContent = 'swipe again to bring us back'; }
+      else if (phase === 'stars' && morph < .05) { setPhase('portrait'); morphTo = 1; sx = null; $('#gxHint').textContent = 'swipe sideways and it turns back into stars'; }
+    };
+    box.onpointerup = box.onpointercancel = () => { sx = null; };
+    done.onclick = () => {
+      box.classList.remove('on'); box.setAttribute('aria-hidden', 'true'); document.body.classList.remove('noscroll');
+      letterState = 'done'; $('#letter').classList.add('done');
+      setTimeout(() => { alive = false; }, 700);
+      smoothScrollTo($('#songs').getBoundingClientRect().top + scrollY);
+    };
+  }
+
   /* ===== 3–6. Content ===== */
   function writeify(el) {
     const words = el.textContent.trim().split(/\s+/); el.textContent = '';
@@ -1201,20 +1471,10 @@
       h.innerHTML = `<svg viewBox="0 0 24 24" fill="currentColor" style="animation-duration:${1.5 + Math.random() * 2}s"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.3 3 4.5 6.6 4.5c2.1 0 3.6 1.2 4.4 2.5.8-1.3 2.3-2.5 4.4-2.5 3.6 0 5.7 3.8 4.2 7.2C19.5 16.4 12 21 12 21z"/></svg>`;
       end.insertBefore(h, end.firstChild);
     }
-    // "love" words and hearts drifting up around the envelope
-    const HEART = '<svg viewBox="0 0 24 24" fill="currentColor" width="100%" height="100%"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.3 3 4.5 6.6 4.5c2.1 0 3.6 1.2 4.4 2.5.8-1.3 2.3-2.5 4.4-2.5 3.6 0 5.7 3.8 4.2 7.2C19.5 16.4 12 21 12 21z"/></svg>';
-    const LOVE_WORDS = ['love', 'love you', 'sayang', 'forever', 'xoxo'];
-    const letterSec = $('#letter');
-    for (let i = 0; i < 22; i++) {
-      const v = document.createElement('div'), word = i % 3 === 0, s = 12 + Math.random() * 22;
-      v.className = 'lv' + (word ? ' word' : '');
-      v.style.cssText = `left:${(Math.random() * 96).toFixed(1)}%;--o:${(.45 + Math.random() * .45).toFixed(2)};animation-duration:${9 + Math.random() * 9}s;animation-delay:${-Math.random() * 18}s` +
-        (word ? `;font-size:${20 + Math.random() * 14}px` : `;width:${s}px;height:${s}px`);
-      v.innerHTML = `<span style="animation-duration:${1.6 + Math.random() * 2}s;${word ? '' : 'width:100%;height:100%'}">${word ? LOVE_WORDS[i / 3 % LOVE_WORDS.length | 0] : HEART}</span>`;
-      letterSec.insertBefore(v, letterSec.firstChild);
-    }
-    const setTravel = () => letterSec.style.setProperty("--travel", (letterSec.offsetHeight + 80) + "px");
-    setTravel(); new ResizeObserver(setTravel).observe(letterSec);
+    // letter page: snow, wax seal, tap to open, then the surprise
+    startSnow(); buildSeal(); loadStarPic();
+    $('#env').addEventListener('click', openLetter);
+    $('#openGift').addEventListener('click', openGalaxy);
     writeify($('#t1')); writeify($('#t2'));
 
     // our picture (encrypted like the others) for the journey
@@ -1232,17 +1492,12 @@
     const io = new IntersectionObserver(es => es.forEach(e => {
       if (!e.isIntersecting) return;
       const el = e.target;
-      if (el.id === 'letterText') {
-        $('#envelope').classList.add('open');                  // letter slides up out of the envelope first
-        const lines = [...el.querySelectorAll('.ln')];
-        lines.forEach((l, i) => setTimeout(() => l.classList.add('go'), 1200 + i * 1500));
-        setTimeout(() => $('#sign').classList.add('go'), 1200 + lines.length * 1500 + 300);
-      } else if (el.id === 'journey') {
-        setTimeout(runJourney, 400);
-      } else el.classList.add('go');
+      if (el.id === 'letter') letterIntro();
+      else if (el.id === 'journey') setTimeout(runJourney, 400);
+      else el.classList.add('go');
       io.unobserve(el);
     }), {threshold: .5});
-    io.observe($('#letterText')); io.observe($('#t2')); io.observe($('#journey')); io.observe($('#soon'));
+    io.observe($('#letter')); io.observe($('#t2')); io.observe($('#journey')); io.observe($('#soon'));
   }
 
 })();
