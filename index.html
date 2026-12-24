@@ -112,7 +112,7 @@
   body.noscroll{overflow:hidden}
 
   /* red heart-pattern background (striped hearts, deep red tone) */
-  #photos .stage,#letter,#songs,#ending,#camroll{background-color:#7d0a13;
+  #photos .stage,#letter,#songs,#ending,#camroll,#soon{background-color:#7d0a13;
     background-image:radial-gradient(ellipse at 50% 50%,rgba(255,70,90,.14) 0%,rgba(0,0,0,0) 45%,rgba(30,0,4,.55) 100%),
       url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='56'%3E%3Cdefs%3E%3Cpattern id='s' width='3' height='4' patternUnits='userSpaceOnUse'%3E%3Crect width='1.4' height='4' fill='%23000' fill-opacity='.2'/%3E%3C/pattern%3E%3C/defs%3E%3Crect width='64' height='56' fill='url(%23s)' opacity='.55'/%3E%3Cg fill='%23e0203a' fill-opacity='.62'%3E%3Cpath transform='translate(-0.2 -3.2) scale(1.35)' d='M12 21s-7.5-4.6-9.6-9.3C.9 8.3 3 4.5 6.6 4.5c2.1 0 3.6 1.2 4.4 2.5.8-1.3 2.3-2.5 4.4-2.5 3.6 0 5.7 3.8 4.2 7.2C19.5 16.4 12 21 12 21z'/%3E%3Cpath transform='translate(31.8 24.8) scale(1.35)' d='M12 21s-7.5-4.6-9.6-9.3C.9 8.3 3 4.5 6.6 4.5c2.1 0 3.6 1.2 4.4 2.5.8-1.3 2.3-2.5 4.4-2.5 3.6 0 5.7 3.8 4.2 7.2C19.5 16.4 12 21 12 21z'/%3E%3C/g%3E%3Cg fill='url(%23s)'%3E%3Cpath transform='translate(-0.2 -3.2) scale(1.35)' d='M12 21s-7.5-4.6-9.6-9.3C.9 8.3 3 4.5 6.6 4.5c2.1 0 3.6 1.2 4.4 2.5.8-1.3 2.3-2.5 4.4-2.5 3.6 0 5.7 3.8 4.2 7.2C19.5 16.4 12 21 12 21z'/%3E%3Cpath transform='translate(31.8 24.8) scale(1.35)' d='M12 21s-7.5-4.6-9.6-9.3C.9 8.3 3 4.5 6.6 4.5c2.1 0 3.6 1.2 4.4 2.5.8-1.3 2.3-2.5 4.4-2.5 3.6 0 5.7 3.8 4.2 7.2C19.5 16.4 12 21 12 21z'/%3E%3C/g%3E%3C/svg%3E");
     background-size:100% 100%,64px 56px;background-position:0 0,0 var(--hy,0px)}   /* --hy lines the hearts up from one page to the next */
@@ -319,8 +319,9 @@
   .next-btn{font:600 12px/1 Cinzel,serif;letter-spacing:.3em;color:#7d0a13;background:#ffe3e8;border:0;border-radius:999px;padding:13px 22px;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.3);animation:nudge 2s ease-in-out infinite}
 
   /* ---------- 7. Locked next chapter (confidential file) ---------- */
-  #soon{position:relative;min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:60px 16px;overflow:hidden;color:#2b2520;
-    background-color:#3a2f27;background-image:radial-gradient(circle at 50% 40%,rgba(255,255,255,.06),transparent 60%)}
+  #soon{position:relative;min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:60px 16px;overflow:hidden;color:#2b2520}
+  /* the red hearts carry on from the camera roll, then sink into a dark wine shadow behind the file */
+  #soon::before{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(rgba(36,3,13,0) 0,rgba(36,3,13,.25) 9%,rgba(34,3,13,.6) 20%,rgba(30,3,13,.84) 38%,rgba(24,2,10,.9) 100%)}
   .file{position:relative;width:min(460px,100%);padding:54px 26px 34px;border-radius:4px 14px 6px 6px;
     background-color:#ead9b5;box-shadow:0 30px 60px rgba(0,0,0,.55),inset 0 0 60px rgba(150,110,50,.25);
     background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='160'%3E%3Ctext x='10' y='100' transform='rotate(-28 120 80)' font-family='Courier New,monospace' font-weight='700' font-size='22' letter-spacing='4' fill='%238b2a1f' fill-opacity='.08'%3ECONFIDENTIAL%3C/text%3E%3C/svg%3E")}
@@ -403,7 +404,7 @@
   .love-bubble::after{content:'';position:absolute;left:0;bottom:-9px;border-style:solid;border-width:10px 10px 0 0;border-color:#fff transparent transparent transparent}
   #camroll.on .love-bubble{opacity:1;transform:none;animation:bob 2.6s 3.2s ease-in-out infinite}
   /* the last page eases in */
-  #soon .file{opacity:0;transform:translateY(40px) rotate(-2deg);transition:opacity 1.2s,transform 1.2s cubic-bezier(.2,1,.3,1)}
+  #soon .file{opacity:0;transform:translateY(70px) rotate(-2.5deg) scale(.96);transition:opacity 1.6s ease,transform 1.9s cubic-bezier(.16,1,.3,1)}
   #soon.go .file{opacity:1;transform:none}
 </style>
 </head>
@@ -1028,13 +1029,14 @@
 
   /* ===== Tap anywhere to glide to the next page (scrolling still works too) ===== */
   const PAGES = ['#photos', '#letter', '#songs', '#ending', '#camroll', '#soon'];   // #camroll and #soon stay hidden until she taps the camera
-  let scrollAnim = 0;
+  let scrollAnim = 0, glideUntil = 0;                   // glideUntil: the film strip holds still while a glide runs, so phones keep up
   function smoothScrollTo(y) {
     cancelAnimationFrame(scrollAnim);
     y = Math.max(0, Math.min(y, document.documentElement.scrollHeight - innerHeight));
     const from = scrollY, dist = y - from;
     if (Math.abs(dist) < 2) return;
     const dur = Math.min(1900, 900 + Math.abs(dist) * .9), t0 = performance.now();
+    glideUntil = t0 + dur;
     const ease = t => (1 - Math.cos(Math.PI * t)) / 2;     // one slow, even glide: gentle start and landing
     const step = now => {
       const t = Math.min(1, (now - t0) / dur);
@@ -1179,7 +1181,7 @@
     function step(now) {
       rollRaf = requestAnimationFrame(step);
       const dt = last ? Math.min(.05, (now - last) / 1000) : 0; last = now;
-      if (!rollVisible) return;
+      if (!rollVisible || (now < glideUntil && !dragging)) return;
       if (!dragging && now > t0) {
         t += (SPEED + vel) * dt;
         vel *= Math.pow(.04, dt);                          // momentum fades out in about a second
@@ -1472,7 +1474,7 @@
     }
     // letter page: snow, wax seal, tap to open, then the surprise
     // line the heart pattern up across the pages so there is no visible cut between them
-    const pages = ['#photos .stage', '#letter', '#songs', '#ending', '#camroll'].map(s => $(s));
+    const pages = ['#photos .stage', '#letter', '#songs', '#ending', '#camroll', '#soon'].map(s => $(s));
     const alignHearts = () => pages.forEach(p => p.style.setProperty('--hy', -((p.getBoundingClientRect().top + scrollY) % 56).toFixed(2) + 'px'));
     alignHearts(); const ro = new ResizeObserver(alignHearts); pages.forEach(p => ro.observe(p));
     startSnow(); buildSeal(); loadStarPic();
